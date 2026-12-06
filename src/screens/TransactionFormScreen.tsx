@@ -1,51 +1,48 @@
-// Placeholder form. The shared add/edit form with validation is built in step 7.
-import { StyleSheet, Text, View } from 'react-native';
-
-import { Button } from '../components/common/Button';
+import { EmptyState } from '../components/common/EmptyState';
 import { ScreenContainer, STACK_SCREEN_EDGES } from '../components/common/ScreenContainer';
-import { useTransaction } from '../hooks/useTransactions';
-import { colors, spacing, textStyles } from '../theme';
+import { TransactionForm } from '../components/transactions/TransactionForm';
+import { useTransaction, useTransactions } from '../hooks/useTransactions';
 import type { RootStackScreenProps } from '../types/navigation';
+import type { TransactionInput } from '../types/transaction';
 
+/** Add mode without a transactionId, edit mode with one. */
 export function TransactionFormScreen({ navigation, route }: RootStackScreenProps<'TransactionForm'>) {
   const transactionId = route.params?.transactionId;
   const transaction = useTransaction(transactionId);
+  const { addTransaction, updateTransaction } = useTransactions();
   const isEditMode = transactionId !== undefined;
 
   if (isEditMode && !transaction) {
     return (
       <ScreenContainer edges={STACK_SCREEN_EDGES}>
-        <Text style={styles.message}>Transaction not found.</Text>
+        <EmptyState
+          title="Transaction not found"
+          message="It may have been deleted."
+          actionLabel="Go back"
+          onAction={() => navigation.goBack()}
+        />
       </ScreenContainer>
     );
   }
 
-  return (
-    <ScreenContainer edges={STACK_SCREEN_EDGES} scrollable>
-      <Text style={styles.message}>
-        {isEditMode ? `Editing "${transaction?.title}"` : 'New transaction'}
-      </Text>
-      <Text style={styles.note}>The form will be built in step 7.</Text>
+  const handleSubmit = (data: TransactionInput) => {
+    if (isEditMode) {
+      updateTransaction(transactionId, data);
+    } else {
+      addTransaction(data);
+    }
+    // Totals and lists update automatically from the context.
+    navigation.goBack();
+  };
 
-      <View style={styles.actions}>
-        {/* TODO(step-7): replace with the real save button. */}
-        <Button label="Back (temporary)" variant="secondary" onPress={() => navigation.goBack()} />
-      </View>
+  return (
+    <ScreenContainer edges={STACK_SCREEN_EDGES}>
+      <TransactionForm
+        key={transactionId ?? 'new'}
+        initialTransaction={transaction}
+        submitLabel={isEditMode ? 'Save changes' : 'Save transaction'}
+        onSubmit={handleSubmit}
+      />
     </ScreenContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  message: {
-    ...textStyles.sectionTitle,
-    color: colors.textPrimary,
-  },
-  note: {
-    ...textStyles.body,
-    color: colors.textSecondary,
-    marginTop: spacing.xs,
-  },
-  actions: {
-    marginTop: spacing.xl,
-  },
-});
