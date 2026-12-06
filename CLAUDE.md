@@ -23,7 +23,9 @@ currency selection, CSV export, unit tests. Do NOT add a toast/snackbar componen
 - Expo SDK 58, React Native 0.88, TypeScript (strict).
 - Navigation: React Navigation (`bottom-tabs` + `native-stack`).
 - Storage: `@react-native-async-storage/async-storage`.
-- Date input: `@react-native-community/datetimepicker`.
+- Date input: `@react-native-community/datetimepicker` (iOS/Android only). On web,
+  `DateField.web.tsx` uses the browser `<input type="date">` instead.
+- Header height for keyboard offset: `useHeaderHeight()` from `@react-navigation/elements`.
 - Ids: `expo-crypto` `randomUUID()`.
 - State: React Context + `useReducer` (no external state library).
 - Install packages with `npx expo install <package>`, never `npm install <package>`.
@@ -42,7 +44,8 @@ src/
                       useTransactionFilters.ts, useTransactionForm.ts
   components/
     common/           Button, TextField, SearchField, Chip, SegmentedControl, Card,
-                      EmptyState, ScreenContainer, ScreenHeader, LoadingView
+                      EmptyState, ScreenContainer, ScreenHeader, LoadingView,
+                      DateField (+ DateField.web, dateField.shared)
     transactions/     TransactionListItem, TransactionForm, SummaryCards,
                       CategoryChips, TypeToggle
   navigation/         RootNavigator.tsx (hydration gate + stack), TabNavigator.tsx,
@@ -129,9 +132,12 @@ RootStack (native-stack)
 - Required: title, type, category, date. Amount must be a valid positive number.
 - Invalid input is never saved; user input is preserved; errors shown under each field
   plus "Please correct the highlighted fields." under the save button.
-- Keyboard: `KeyboardAvoidingView` (iOS `padding`; verify Android behavior in the SDK 58 docs),
+- Keyboard: `KeyboardAvoidingView` with `behavior="padding"` on BOTH platforms
+  (Expo apps are edge-to-edge, so Android no longer resizes the window) and
+  `keyboardVerticalOffset={useHeaderHeight()}` because the form sits under a native header.
   `ScrollView` with `keyboardShouldPersistTaps="handled"`, `decimal-pad` for amount,
   `returnKeyType="next"` focus chaining, `Keyboard.dismiss()` on save.
+  Never set `softwareKeyboardLayoutMode: "pan"` together with `behavior="padding"`.
 
 ### Delete
 - Confirm with `Alert.alert` (Cancel = `style: 'cancel'`, Delete = `style: 'destructive'`).
