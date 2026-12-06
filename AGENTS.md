@@ -23,11 +23,12 @@ npx expo install --fix      # fix incompatible package versions
 
 Run lint and typecheck before declaring any task done.
 
-## Navigation & Routing
+## Navigation
 
-- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
-- Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
-- Docs: https://docs.expo.dev/router/introduction.md
+- Use **React Navigation** for all navigation: `@react-navigation/native`, `@react-navigation/bottom-tabs` and `@react-navigation/native-stack`.
+- Navigators live in `src/navigation/`, screens live in `src/screens/`.
+- Route param types are defined in `src/types/navigation.ts`. Pass ids as params, never whole objects.
+- Docs: https://reactnavigation.org/docs/getting-started
 
 ## Building with EAS
 
