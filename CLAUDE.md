@@ -42,10 +42,11 @@ src/
                       useTransactionFilters.ts, useTransactionForm.ts
   components/
     common/           Button, TextField, Chip, SegmentedControl, Card,
-                      EmptyState, ScreenContainer
+                      EmptyState, ScreenContainer, ScreenHeader, LoadingView
     transactions/     TransactionListItem, TransactionForm, SummaryCards,
                       CategoryChips, TypeToggle
-  navigation/         RootNavigator.tsx, TabNavigator.tsx
+  navigation/         RootNavigator.tsx (hydration gate + stack), TabNavigator.tsx,
+                      navigationTheme.ts
   screens/            DashboardScreen, HistoryScreen,
                       TransactionFormScreen, TransactionDetailsScreen
 App.tsx               Providers + NavigationContainer only
@@ -117,6 +118,9 @@ RootStack (native-stack)
 └─ TransactionDetails  { transactionId: string }
 ```
 - Pass ids, never whole objects. Screens read the latest data from the context.
+- Tab screens: `headerShown: false`, in-content `ScreenHeader`, `ScreenContainer` with top edge.
+  Stack screens: native header, `ScreenContainer edges={STACK_SCREEN_EDGES}`.
+- `RootNavigator` renders `LoadingView` until `isHydrated` is true; screens never check it.
 - After save: `goBack()` (add returns to the opening screen, edit returns to details).
 - After delete: `goBack()` from details.
 
