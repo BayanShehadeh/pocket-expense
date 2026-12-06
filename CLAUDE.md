@@ -143,6 +143,9 @@ RootStack (native-stack)
 - Small, separate commits: one logical change per commit
   (e.g. `chore: add theme tokens`, `feat: add transaction types`).
 - Use Conventional Commits: `feat:`, `fix:`, `chore:`, `docs:`, `refactor:`.
+- The commit message contains ONLY the Conventional Commit message (subject and optional body).
+  NEVER add a "Co-Authored-By: Claude" line or a "Generated with Claude Code" line.
+  (`includeCoAuthoredBy: false` is set in `.claude/settings.json`, which is git-ignored.)
 - Run `npx tsc --noEmit` before every commit. Do NOT commit if it fails.
 - NEVER run `git push`. The user pushes manually.
 - NEVER force push, amend, rebase or otherwise rewrite commit history.
