@@ -1,29 +1,34 @@
-// Placeholder dashboard. The final UI (summary cards, list items) is built in step 6.
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '../components/common/Button';
+import { EmptyState } from '../components/common/EmptyState';
 import { ScreenContainer } from '../components/common/ScreenContainer';
 import { ScreenHeader } from '../components/common/ScreenHeader';
+import { SummaryCards } from '../components/transactions/SummaryCards';
+import { TransactionListItem } from '../components/transactions/TransactionListItem';
 import { useTransactions } from '../hooks/useTransactions';
 import { useTransactionSummary } from '../hooks/useTransactionSummary';
 import { colors, spacing, textStyles } from '../theme';
 import type { MainTabScreenProps } from '../types/navigation';
 import { createSampleTransactionInput } from '../utils/devSamples';
-import { formatMoney, formatSignedAmount } from '../utils/money';
 
 export function DashboardScreen({ navigation }: MainTabScreenProps<'Dashboard'>) {
   const { balanceCents, incomeCents, expenseCents, recentTransactions } = useTransactionSummary();
+  // TODO(step-7): remove together with the temporary sample button below.
   const { transactions, addTransaction } = useTransactions();
+
+  const openDetails = (transactionId: string) =>
+    navigation.navigate('TransactionDetails', { transactionId });
 
   return (
     <ScreenContainer scrollable>
       <ScreenHeader title="Dashboard" subtitle="Welcome back" />
 
-      <Text style={styles.label}>Current balance</Text>
-      <Text style={styles.balance}>{formatMoney(balanceCents)}</Text>
-      <Text style={styles.meta}>
-        Income {formatMoney(incomeCents)} · Expenses {formatMoney(expenseCents)}
-      </Text>
+      <SummaryCards
+        balanceCents={balanceCents}
+        incomeCents={incomeCents}
+        expenseCents={expenseCents}
+      />
 
       <View style={styles.actions}>
         <Button label="+ Add transaction" onPress={() => navigation.navigate('TransactionForm')} />
@@ -35,40 +40,32 @@ export function DashboardScreen({ navigation }: MainTabScreenProps<'Dashboard'>)
         />
       </View>
 
-      <Text style={styles.sectionTitle}>Recent transactions</Text>
-      <View style={styles.list}>
-        {recentTransactions.map((transaction) => (
-          <Button
-            key={transaction.id}
-            variant="secondary"
-            label={`${transaction.title}  ${formatSignedAmount(transaction.amountCents, transaction.type)}`}
-            onPress={() =>
-              navigation.navigate('TransactionDetails', { transactionId: transaction.id })
-            }
-          />
-        ))}
-      </View>
+      <Text style={styles.sectionTitle} accessibilityRole="header">
+        Recent transactions
+      </Text>
+
+      {recentTransactions.length === 0 ? (
+        <EmptyState title="No transactions yet" message="Add your first income or expense." />
+      ) : (
+        <View style={styles.list}>
+          {recentTransactions.map((transaction) => (
+            <TransactionListItem
+              key={transaction.id}
+              transaction={transaction}
+              onPress={openDetails}
+            />
+          ))}
+        </View>
+      )}
     </ScreenContainer>
   );
 }
 
 const styles = StyleSheet.create({
-  label: {
-    ...textStyles.body,
-    color: colors.textSecondary,
-  },
-  balance: {
-    ...textStyles.amountLarge,
-    color: colors.textPrimary,
-  },
-  meta: {
-    ...textStyles.body,
-    color: colors.textSecondary,
-    marginTop: spacing.xs,
-  },
   actions: {
     gap: spacing.sm,
-    marginVertical: spacing.xl,
+    marginTop: spacing.lg,
+    marginBottom: spacing.xl,
   },
   sectionTitle: {
     ...textStyles.sectionTitle,
