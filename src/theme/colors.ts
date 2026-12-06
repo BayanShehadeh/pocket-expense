@@ -4,6 +4,8 @@ export const colors = {
   primaryPressed: '#0B6262',
   primarySoft: '#E6F2F1',
   onPrimary: '#FFFFFF',
+  /** Secondary text on a primary background (e.g. "Current balance" label). */
+  onPrimaryMuted: 'rgba(255, 255, 255, 0.85)',
 
   background: '#F3F6F9',
   surface: '#FFFFFF',
