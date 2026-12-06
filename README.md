@@ -33,7 +33,6 @@ authentication and no external APIs.
 | @react-native-async-storage/async-storage | `npx expo install @react-native-async-storage/async-storage` | Local storage so transactions persist after the app is closed (mandatory requirement) |
 | @react-native-community/datetimepicker | `npx expo install @react-native-community/datetimepicker` | Native date picker for the add/edit transaction form |
 | expo-crypto | `npx expo install expo-crypto` | Generates a unique id for each transaction using `randomUUID()` |
-| @react-native-picker/picker | `npx expo install @react-native-picker/picker` | Dropdown to select a transaction category |
 
 ## Key Technical Decisions
 
