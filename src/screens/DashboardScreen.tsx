@@ -6,16 +6,12 @@ import { ScreenContainer } from '../components/common/ScreenContainer';
 import { ScreenHeader } from '../components/common/ScreenHeader';
 import { SummaryCards } from '../components/transactions/SummaryCards';
 import { TransactionListItem } from '../components/transactions/TransactionListItem';
-import { useTransactions } from '../hooks/useTransactions';
 import { useTransactionSummary } from '../hooks/useTransactionSummary';
 import { colors, spacing, textStyles } from '../theme';
 import type { MainTabScreenProps } from '../types/navigation';
-import { createSampleTransactionInput } from '../utils/devSamples';
 
 export function DashboardScreen({ navigation }: MainTabScreenProps<'Dashboard'>) {
   const { balanceCents, incomeCents, expenseCents, recentTransactions } = useTransactionSummary();
-  // TODO(step-7): remove together with the temporary sample button below.
-  const { transactions, addTransaction } = useTransactions();
 
   const openDetails = (transactionId: string) =>
     navigation.navigate('TransactionDetails', { transactionId });
@@ -32,12 +28,6 @@ export function DashboardScreen({ navigation }: MainTabScreenProps<'Dashboard'>)
 
       <View style={styles.actions}>
         <Button label="+ Add transaction" onPress={() => navigation.navigate('TransactionForm')} />
-        {/* TODO(step-7): remove this temporary button once the form can save. */}
-        <Button
-          label="Add sample transaction (temporary)"
-          variant="secondary"
-          onPress={() => addTransaction(createSampleTransactionInput(transactions.length))}
-        />
       </View>
 
       <Text style={styles.sectionTitle} accessibilityRole="header">
