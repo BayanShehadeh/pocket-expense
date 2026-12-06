@@ -41,7 +41,7 @@ src/
   hooks/              useTransactions.ts, useTransactionSummary.ts,
                       useTransactionFilters.ts, useTransactionForm.ts
   components/
-    common/           Button, TextField, Chip, SegmentedControl, Card,
+    common/           Button, TextField, SearchField, Chip, SegmentedControl, Card,
                       EmptyState, ScreenContainer, ScreenHeader, LoadingView
     transactions/     TransactionListItem, TransactionForm, SummaryCards,
                       CategoryChips, TypeToggle
