@@ -37,7 +37,8 @@ src/
   theme/              colors.ts, spacing.ts, typography.ts, radius.ts, shadows.ts, index.ts
   types/              transaction.ts, navigation.ts
   constants/          categories.ts
-  utils/              money.ts, date.ts, validation.ts, transactions.ts
+  utils/              money.ts, date.ts, validation.ts, transactions.ts,
+                      confirm.ts (+ confirm.web.ts: window.confirm on web)
   services/storage/   transactionStorage.ts
   context/            TransactionsContext.tsx
   hooks/              useTransactions.ts, useTransactionSummary.ts,
@@ -140,7 +141,9 @@ RootStack (native-stack)
   Never set `softwareKeyboardLayoutMode: "pan"` together with `behavior="padding"`.
 
 ### Delete
-- Confirm with `Alert.alert` (Cancel = `style: 'cancel'`, Delete = `style: 'destructive'`).
+- Confirm with `Alert.alert` (Cancel = `style: 'cancel'`, Delete = `style: 'destructive'`),
+  through `confirmDestructive` in `src/utils/confirm.ts`. `Alert.alert` ignores buttons on web,
+  so `confirm.web.ts` uses `window.confirm`.
 
 ### Code style
 - Code, file names and comments in English.
