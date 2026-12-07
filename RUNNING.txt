@@ -1,0 +1,126 @@
+POCKET EXPENSE - HOW TO RUN THE APP
+===================================
+
+There are three ways to run the app:
+  1. Web browser
+  2. Expo Go app (scan a QR code)
+  3. Android phone over a USB cable (native development build)
+
+All commands are run from the project root folder.
+
+
+SETUP (once)
+------------
+Requirements: Node.js (LTS) and npm.
+
+  git clone https://github.com/BayanShehadeh/pocket-expense.git
+  cd pocket-expense
+  npm install
+
+
+1. WEB BROWSER
+--------------
+The fastest way to see the screens. No phone or Android SDK needed.
+
+Command:
+
+  npx expo start --web
+
+(or "npm run web")
+
+The app opens in the default browser at http://localhost:8081.
+If it does not open automatically, open that address manually.
+
+You can also run "npx expo start" and press "w" in the terminal.
+
+Notes:
+- Data is saved in the browser's local storage.
+- The date field uses the browser's date input, and the delete
+  confirmation uses the browser's confirm dialog.
+
+
+2. EXPO GO (SCAN THE QR CODE)
+-----------------------------
+Runs the app on a real phone without building it.
+
+Steps:
+  1. Install "Expo Go" from Google Play (Android) or the App Store (iOS).
+     Its version must support Expo SDK 58.
+  2. Connect the phone and the computer to the SAME Wi-Fi network.
+  3. Run:
+
+       npx expo start
+
+  4. A QR code appears in the terminal.
+     - Android: open Expo Go and tap "Scan QR code".
+     - iOS: scan the code with the Camera app.
+  5. The app loads on the phone. Saving a file reloads it automatically.
+
+Notes:
+- If the phone cannot connect (different networks, firewall, office
+  Wi-Fi), use a tunnel:
+
+       npx expo start --tunnel
+
+- Press "r" in the terminal to reload, "j" to open the debugger.
+
+
+3. ANDROID PHONE OVER USB CABLE (NATIVE BUILD)
+----------------------------------------------
+Builds and installs a real Android app (development build) on the phone.
+Does not need Expo Go or Wi-Fi.
+
+Requirements:
+- JDK 17. Set JAVA_HOME to it. Check with:  java -version
+- Android SDK. Set ANDROID_HOME to it (for example D:\AndroidSDK)
+  and add its "platform-tools" folder to PATH.
+
+Phone setup:
+  1. Settings > About phone > Software information >
+     tap "Build number" 7 times to enable Developer options.
+  2. Settings > Developer options > turn on "USB debugging".
+  3. Connect the phone with a USB data cable and accept the
+     "Allow USB debugging?" prompt on the phone.
+
+Check that the phone is detected (status must be "device"):
+
+  adb devices
+
+Build, install and start the app:
+
+  npx expo run:android
+
+(or "npm run android")
+
+The first build takes several minutes. Later builds are faster.
+When it finishes, the app opens on the phone and the terminal keeps
+running the Metro dev server. Keep the cable connected while developing.
+
+If more than one device or emulator is connected, choose one:
+
+  npx expo run:android --device
+
+Notes:
+- The "android" folder is generated automatically by the build and
+  is not committed to Git.
+- After changing app.json (for example the package name) regenerate
+  the native project, then build again:
+
+       npx expo prebuild --platform android --clean
+       npx expo run:android
+
+Known Windows issue (path too long):
+  The build can fail with:
+    ninja: error: mkdir(...): No such file or directory
+  The default CMake 3.22.1 ships an old ninja that cannot handle
+  paths longer than 260 characters. Fix:
+  1. Install CMake 3.31.6 (includes ninja 1.12.1) with Android Studio
+     SDK Manager or:
+       sdkmanager "cmake;3.31.6"
+  2. Create or edit android\local.properties:
+       sdk.dir=D\:/AndroidSDK
+       cmake.dir=D\:/AndroidSDK/cmake/3.31.6
+     (adjust the paths to your Android SDK location)
+  3. Run "npx expo run:android" again.
+  Note: "expo prebuild --clean" deletes local.properties, so add the
+  cmake.dir line again after it.
