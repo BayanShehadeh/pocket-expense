@@ -3,51 +3,41 @@
 Offline personal expense tracker built with React Native, Expo and TypeScript.
 Users can record income and expenses, review their transaction history and see
 their current balance. The app works entirely offline: no backend, no
-authentication and no external APIs.
+authentication and no external APIs. All data is stored on the device.
 
-> Project status: in progress.
+## Features
 
-## Planned Features
+- **Dashboard:** current balance, total income and total expenses (calculated from saved
+  transactions), the five most recent transactions and an "Add transaction" button.
+- **Add / edit transaction:** one shared form with title, amount, type, category, date and an
+  optional description. Every field is validated and errors are shown under the field.
+- **History:** all transactions sorted newest first, search by title combined with a type
+  filter (All / Income / Expense).
+- **Details:** all saved fields, edit, and delete with a confirmation dialog.
+- **Empty states:** a first-use message, and a "no matches" message with a "Reset filters" button.
+- **Local persistence:** transactions remain after closing and reopening the app.
 
-- Dashboard with current balance, total income, total expenses and the five most recent transactions
-- Add and edit transactions (title, amount, type, category, date, optional description) with validation
-- Transaction history sorted by date (newest first) with search by title and filter by type
-- Transaction details screen with edit and delete (with confirmation)
-- Local persistence: data remains after closing and reopening the app
+## Screenshots
 
-## Tech Stack
+<!-- TODO: add real screenshots to docs/screenshots/ -->
 
-- React Native
-- Expo
-- TypeScript
-
-## Libraries and Why They Were Installed
-
-| Library | Installation command | Reason |
+| Dashboard | History | Add transaction |
 | --- | --- | --- |
-| @react-navigation/native | `npx expo install @react-navigation/native` | Core library for navigation between screens |
-| @react-navigation/bottom-tabs | `npx expo install @react-navigation/bottom-tabs` | Bottom tab bar to switch between Dashboard and History |
-| @react-navigation/native-stack | `npx expo install @react-navigation/native-stack` | Stack navigation to the Form and Details screens with a back button |
-| react-native-screens | `npx expo install react-native-screens` | Required by React Navigation for native screen performance on Android and iOS |
-| react-native-safe-area-context | `npx expo install react-native-safe-area-context` | Prevents content from overlapping with notches and system bars, helps layouts adapt to different screen sizes |
-| @react-native-async-storage/async-storage | `npx expo install @react-native-async-storage/async-storage` | Local storage so transactions persist after the app is closed (mandatory requirement) |
-| @react-native-community/datetimepicker | `npx expo install @react-native-community/datetimepicker` | Native date picker for the add/edit transaction form |
-| expo-crypto | `npx expo install expo-crypto` | Generates a unique id for each transaction using `randomUUID()` |
+| ![Dashboard](docs/screenshots/dashboard.png) | ![History](docs/screenshots/history.png) | ![Add transaction](docs/screenshots/add-transaction.png) |
 
-## Key Technical Decisions
-
-- **Expo with TypeScript:** fast setup and a single codebase for Android and iOS.
-- **AsyncStorage for persistence:** works with Expo Go on both platforms, unlike MMKV which requires a development build. Simple and sufficient for this app.
-- **React Navigation (tabs + stack):** tabs for the two main screens, a stack for the form and details screens.
-- **One shared form component:** the same form is used for adding and editing a transaction.
-- **`npx expo install`:** used instead of `npm install` so Expo selects versions compatible with the installed SDK.
+| Validation | Details | Delete confirmation |
+| --- | --- | --- |
+| ![Validation errors](docs/screenshots/validation.png) | ![Details](docs/screenshots/details.png) | ![Delete confirmation](docs/screenshots/delete-confirmation.png) |
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js and npm
-- Expo Go app on an Android or iOS device (or an Android emulator)
+- Node.js (LTS) and npm
+- One of the following:
+  - the Expo Go app on an Android or iOS device,
+  - an Android emulator or iOS simulator,
+  - a web browser.
 
 ### Installation
 
@@ -63,17 +53,106 @@ npm install
 npx expo start
 ```
 
-Scan the QR code with Expo Go.
+Then:
+
+- scan the QR code with Expo Go (Android) or the Camera app (iOS),
+- or press `a` for an Android emulator, `i` for an iOS simulator, `w` for the web browser.
+
+### Checks
+
+```bash
+npx tsc --noEmit   # typecheck
+npx expo lint      # lint
+```
 
 ## Tested Platforms
 
-- [Android: fill in what you tested, e.g. physical device via Expo Go]
-- [iOS: fill in, or write "not tested" if you had no device]
+<!-- TODO: fill in after the manual test -->
 
-## Screenshots
+- Android: _device / emulator and Android version_
+- iOS: _device / simulator, or "not tested"_
+- Web: _browser_
 
-[Add real screenshots of the Dashboard, History, Form and Details screens]
+## Tech Stack
+
+- React Native 0.88, Expo SDK 58, TypeScript (strict mode)
+- React Navigation (bottom tabs + native stack)
+- AsyncStorage for local persistence
+- React Context + `useReducer` for state
+
+## Libraries
+
+| Library | Reason |
+| --- | --- |
+| `@react-navigation/native`, `bottom-tabs`, `native-stack` | Tabs for Dashboard and History; a stack for the Form and Details screens with a native back button |
+| `@react-navigation/elements` | `useHeaderHeight()` to offset the keyboard under the native header |
+| `react-native-screens`, `react-native-safe-area-context` | Required by React Navigation; keep content clear of notches and system bars |
+| `@react-native-async-storage/async-storage` | Local storage so transactions survive app restarts |
+| `@react-native-community/datetimepicker` | Native date picker on Android and iOS |
+| `expo-crypto` | `randomUUID()` for transaction ids |
+| `react-dom`, `react-native-web`, `@expo/metro-runtime` | Run the same app in a web browser |
+
+All packages were installed with `npx expo install` so the versions match the Expo SDK.
+
+## Project Structure
+
+```
+src/
+  theme/          colors, spacing, typography, radius, shadows (design tokens)
+  types/          Transaction model and navigation param types
+  constants/      income and expense categories
+  utils/          pure functions: money, dates, validation, totals/sort/filter, confirm dialog
+  services/       AsyncStorage read/write
+  context/        TransactionsContext (state + actions + persistence)
+  hooks/          useTransactions, useTransactionSummary, useTransactionFilters, useTransactionForm
+  components/     common/ (reusable UI) and transactions/ (transaction-specific UI)
+  navigation/     root stack, tabs, navigation theme
+  screens/        Dashboard, History, TransactionForm, TransactionDetails
+```
+
+Screens only compose components and hooks. Business logic lives in `utils/` and `hooks/`.
+
+## Key Technical Decisions
+
+- **Money as integer cents.** Amounts are stored and summed as integers (`amountCents`) to avoid
+  floating point errors (e.g. `0.1 + 0.2`). Parsing and formatting live only in `utils/money.ts`.
+  Input accepts `.` or `,` as the decimal separator, up to 2 decimals.
+- **Dates as `YYYY-MM-DD` local strings.** Storing a plain local date (no time) avoids timezone
+  shifts where a transaction could move to the previous or next day. Future dates are not allowed.
+- **Totals are derived, never stored.** Balance, income and expenses are computed from the
+  transaction list with memoized pure functions, so they can never get out of sync after an
+  add, edit or delete.
+- **React Context + `useReducer`.** The app has one small piece of shared state, so an external
+  state library was not needed. The context loads data once on startup and saves the full list
+  after every change.
+- **Loading gate.** The navigator shows a loading indicator until stored data has been loaded,
+  so screens never render with an empty list by mistake.
+- **Ids in navigation params.** Screens receive only a transaction id and read the latest data
+  from the context, so the details screen updates immediately after an edit.
+- **One shared form** for add and edit, with per-field validation. Invalid input is never saved
+  and the user's input is preserved.
+- **Keyboard handling.** `KeyboardAvoidingView` with `behavior="padding"` on both platforms (Expo
+  apps are edge-to-edge, so Android no longer resizes the window), offset by the header height,
+  plus a decimal keypad for the amount and "next" focus chaining between fields.
+- **Platform-specific files for web.** The native date picker and `Alert.alert` buttons do not
+  work on web, so `DateField.web.tsx` uses `<input type="date">` and `confirm.web.ts` uses
+  `window.confirm`. Metro picks the `.web` file automatically.
+- **AsyncStorage instead of MMKV or SQLite.** It works in Expo Go without a development build and
+  is fast enough for a personal transaction list.
 
 ## Known Limitations
 
-[Add any known limitations here, or write "None"]
+- **Single currency:** amounts are shown in US dollars (`$`) only.
+- **No backup or sync:** data lives only on the device. Uninstalling the app or clearing its
+  storage deletes all transactions.
+- **Unreadable stored data:** if the saved data is corrupted, the app starts with an empty list
+  and logs the error instead of crashing. The corrupted data is not recovered.
+- **Silent save errors:** if writing to storage fails, the error is logged but the user is not
+  notified.
+- **Fixed categories:** users cannot add, rename or remove categories.
+- **Search by title only:** search does not include the description or category.
+- **Full list is saved on every change:** fine for a personal tracker, but would need a database
+  (e.g. SQLite) for very large numbers of transactions.
+- **Light theme only.**
+- **Web:** the date input and confirmation dialog use the browser's native controls, so they
+  look different from the mobile versions.
