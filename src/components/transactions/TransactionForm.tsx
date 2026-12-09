@@ -17,7 +17,7 @@ import { TITLE_MAX_LENGTH } from '../../utils/validation';
 import { Button } from '../common/Button';
 import { DateField } from '../common/DateField';
 import { TextField } from '../common/TextField';
-import { CategoryChips } from './CategoryChips';
+import { CategoryField } from './CategoryField';
 import { TypeToggle } from './TypeToggle';
 
 interface TransactionFormProps {
@@ -82,7 +82,7 @@ export function TransactionForm({ initialTransaction, submitLabel, onSubmit }: T
           returnKeyType="done"
         />
 
-        <CategoryChips
+        <CategoryField
           type={values.type}
           value={values.category}
           onChange={(categoryId) => setField('category', categoryId)}
