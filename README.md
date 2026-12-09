@@ -11,6 +11,8 @@ authentication and no external APIs. All data is stored on the device.
   transactions), the five most recent transactions and an "Add transaction" button.
 - **Add / edit transaction:** one shared form with title, amount, type, category, date and an
   optional description. Every field is validated and errors are shown under the field.
+- **Categories:** pick from ready-made income or expense categories in a bottom sheet, or add
+  your own category name, which is then offered again next time.
 - **History:** all transactions sorted newest first, search by title combined with a type
   filter (All / Income / Expense).
 - **Details:** all saved fields, edit, and delete with a confirmation dialog.
@@ -134,6 +136,11 @@ Screens only compose components and hooks. Business logic lives in `utils/` and 
 - **Keyboard handling.** `KeyboardAvoidingView` with `behavior="padding"` on both platforms (Expo
   apps are edge-to-edge, so Android no longer resizes the window), offset by the header height,
   plus a decimal keypad for the amount and "next" focus chaining between fields.
+- **Custom categories without extra storage.** A custom category is saved inside the
+  transaction as `custom:<Name>`, and the list of custom categories is derived from saved
+  transactions. This keeps one storage key and one source of truth, and old data stays valid.
+  Typing a name that already exists (e.g. "food") selects the existing category instead of
+  creating a duplicate.
 - **Custom delete confirmation.** A `ConfirmDialog` component (built on React Native `Modal`)
   replaces the native `Alert.alert`, which cannot be styled and ignores its buttons on web. It
   matches the app's design and looks the same on Android, iOS and web.
@@ -151,7 +158,8 @@ Screens only compose components and hooks. Business logic lives in `utils/` and 
   and logs the error instead of crashing. The corrupted data is not recovered.
 - **Silent save errors:** if writing to storage fails, the error is logged but the user is not
   notified.
-- **Fixed categories:** users cannot add, rename or remove categories.
+- **Custom categories cannot be renamed or deleted:** a custom category disappears from the
+  list only when no transaction uses it any more. Preset categories cannot be changed.
 - **Search by title only:** search does not include the description or category.
 - **Full list is saved on every change:** fine for a personal tracker, but would need a database
   (e.g. SQLite) for very large numbers of transactions.

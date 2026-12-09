@@ -41,13 +41,13 @@ src/
   services/storage/   transactionStorage.ts
   context/            TransactionsContext.tsx
   hooks/              useTransactions.ts, useTransactionSummary.ts,
-                      useTransactionFilters.ts, useTransactionForm.ts
+                      useTransactionFilters.ts, useTransactionForm.ts, useCategoryOptions.ts
   components/
-    common/           Button, TextField, SearchField, Chip, SegmentedControl, Card,
+    common/           Button, TextField, SearchField, SelectField, Chip, SegmentedControl, Card,
                       EmptyState, ScreenContainer, ScreenHeader, LoadingView, ConfirmDialog,
                       DateField (+ DateField.web, dateField.shared)
     transactions/     TransactionListItem, TransactionForm, SummaryCards,
-                      CategoryChips, TypeToggle
+                      CategoryField, CategoryPicker, TypeToggle
   navigation/         RootNavigator.tsx (hydration gate + stack), TabNavigator.tsx,
                       navigationTheme.ts
   screens/            DashboardScreen, HistoryScreen,
@@ -65,7 +65,7 @@ interface Transaction {
   title: string;         // trimmed, 1..60 chars
   amountCents: number;   // positive integer
   type: TransactionType;
-  category: string;      // category id from constants/categories.ts
+  category: string;      // preset id from constants/categories.ts, or "custom:<Label>"
   date: string;          // 'YYYY-MM-DD' local date, never in the future
   description?: string;
   createdAt: string;     // ISO timestamp, sort tie-breaker
@@ -95,8 +95,17 @@ interface Transaction {
 - Separate lists for income and expense in `src/constants/categories.ts` (`id` + `label`).
   - Income: Salary, Freelance, Gift, Investment, Other.
   - Expense: Food, Transport, Bills, Shopping, Health, Entertainment, Other.
-- Selected with chips (no native picker).
-- When the type changes and the selected category is not in the new list, clear it.
+- Selected with `CategoryField`: a `SelectField` (looks like the other inputs, placeholder
+  "Select category") that opens the `CategoryPicker` bottom sheet. No native picker.
+- The sheet lists the presets of the selected type, the user's own categories, and
+  "+ Add new category" (name 1..30 chars).
+- Custom categories are stored inside the transaction as `"custom:<Label>"`; there is no
+  separate category storage. `useCategoryOptions` derives them from saved transactions of the
+  same type, so a custom category disappears when no transaction uses it.
+- Adding a name that matches a preset or an existing custom category (case-insensitive)
+  selects that one instead of creating a duplicate (`resolveCategoryName`).
+- When the type changes and the selected preset is not in the new list, clear it.
+  Custom categories are valid for both types.
 
 ### State and persistence
 - `TransactionsContext` holds `transactions`, `isHydrated` and the actions
