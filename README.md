@@ -101,7 +101,7 @@ src/
   theme/          colors, spacing, typography, radius, shadows (design tokens)
   types/          Transaction model and navigation param types
   constants/      income and expense categories
-  utils/          pure functions: money, dates, validation, totals/sort/filter, confirm dialog
+  utils/          pure functions: money, dates, validation, totals/sort/filter
   services/       AsyncStorage read/write
   context/        TransactionsContext (state + actions + persistence)
   hooks/          useTransactions, useTransactionSummary, useTransactionFilters, useTransactionForm
@@ -134,9 +134,11 @@ Screens only compose components and hooks. Business logic lives in `utils/` and 
 - **Keyboard handling.** `KeyboardAvoidingView` with `behavior="padding"` on both platforms (Expo
   apps are edge-to-edge, so Android no longer resizes the window), offset by the header height,
   plus a decimal keypad for the amount and "next" focus chaining between fields.
-- **Platform-specific files for web.** The native date picker and `Alert.alert` buttons do not
-  work on web, so `DateField.web.tsx` uses `<input type="date">` and `confirm.web.ts` uses
-  `window.confirm`. Metro picks the `.web` file automatically.
+- **Custom delete confirmation.** A `ConfirmDialog` component (built on React Native `Modal`)
+  replaces the native `Alert.alert`, which cannot be styled and ignores its buttons on web. It
+  matches the app's design and looks the same on Android, iOS and web.
+- **Platform-specific file for web.** The native date picker does not work on web, so
+  `DateField.web.tsx` uses `<input type="date">`. Metro picks the `.web` file automatically.
 - **AsyncStorage instead of MMKV or SQLite.** It works in Expo Go without a development build and
   is fast enough for a personal transaction list.
 
@@ -154,5 +156,5 @@ Screens only compose components and hooks. Business logic lives in `utils/` and 
 - **Full list is saved on every change:** fine for a personal tracker, but would need a database
   (e.g. SQLite) for very large numbers of transactions.
 - **Light theme only.**
-- **Web:** the date input and confirmation dialog use the browser's native controls, so they
-  look different from the mobile versions.
+- **Web:** the date input uses the browser's native date picker, so it looks different from
+  the mobile version.

@@ -37,15 +37,14 @@ src/
   theme/              colors.ts, spacing.ts, typography.ts, radius.ts, shadows.ts, index.ts
   types/              transaction.ts, navigation.ts
   constants/          categories.ts
-  utils/              money.ts, date.ts, validation.ts, transactions.ts,
-                      confirm.ts (+ confirm.web.ts: window.confirm on web)
+  utils/              money.ts, date.ts, validation.ts, transactions.ts
   services/storage/   transactionStorage.ts
   context/            TransactionsContext.tsx
   hooks/              useTransactions.ts, useTransactionSummary.ts,
                       useTransactionFilters.ts, useTransactionForm.ts
   components/
     common/           Button, TextField, SearchField, Chip, SegmentedControl, Card,
-                      EmptyState, ScreenContainer, ScreenHeader, LoadingView,
+                      EmptyState, ScreenContainer, ScreenHeader, LoadingView, ConfirmDialog,
                       DateField (+ DateField.web, dateField.shared)
     transactions/     TransactionListItem, TransactionForm, SummaryCards,
                       CategoryChips, TypeToggle
@@ -141,9 +140,10 @@ RootStack (native-stack)
   Never set `softwareKeyboardLayoutMode: "pan"` together with `behavior="padding"`.
 
 ### Delete
-- Confirm with `Alert.alert` (Cancel = `style: 'cancel'`, Delete = `style: 'destructive'`),
-  through `confirmDestructive` in `src/utils/confirm.ts`. `Alert.alert` ignores buttons on web,
-  so `confirm.web.ts` uses `window.confirm`.
+- Confirm with the custom `ConfirmDialog` (`components/common`), styled like the assignment
+  mockup: white card on a gray overlay, red "Delete" button first, light "Cancel" button second.
+  It looks the same on Android, iOS and web (the native `Alert.alert` cannot be styled).
+  Cancel, a tap outside the card and the Android back button close it without deleting.
 
 ### Code style
 - Code, file names and comments in English.

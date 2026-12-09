@@ -35,8 +35,7 @@ You can also run "npx expo start" and press "w" in the terminal.
 
 Notes:
 - Data is saved in the browser's local storage.
-- The date field uses the browser's date input, and the delete
-  confirmation uses the browser's confirm dialog.
+- The date field uses the browser's date input.
 
 
 2. EXPO GO (SCAN THE QR CODE)
