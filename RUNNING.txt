@@ -1,10 +1,11 @@
 POCKET EXPENSE - HOW TO RUN THE APP
 ===================================
 
-There are three ways to run the app:
+There are four ways to run the app:
   1. Web browser
   2. Expo Go app (scan a QR code)
   3. Android phone over a USB cable (native development build)
+  4. Android emulator on the computer (native development build)
 
 All commands are run from the project root folder.
 
@@ -123,3 +124,60 @@ Known Windows issue (path too long):
   3. Run "npx expo run:android" again.
   Note: "expo prebuild --clean" deletes local.properties, so add the
   cmake.dir line again after it.
+
+
+4. ANDROID EMULATOR
+-------------------
+Runs the app on a virtual Android phone on the computer.
+No real phone, cable or Wi-Fi needed.
+
+Requirements:
+- The same as method 3: JDK 17 and the Android SDK (ANDROID_HOME set).
+- Android Studio, to create the emulator.
+- Hardware virtualization enabled in the BIOS (Intel VT-x / AMD-V),
+  otherwise the emulator is very slow or does not start.
+
+Create an emulator (once):
+  1. Open Android Studio > More Actions (or Tools) > Device Manager.
+  2. Click "+" > "Create Virtual Device".
+  3. Choose a phone (for example Pixel 8) and a recent system image
+     (download it if needed), then click "Finish".
+
+Start the emulator FIRST and wait until the Android home screen is
+fully loaded. Either press the Play button in Device Manager, or:
+
+  emulator -list-avds          (shows the emulator names)
+  emulator @Pixel_8            (use your emulator name)
+
+("emulator" is in the %ANDROID_HOME%\emulator folder; add it to PATH.)
+
+Check that the emulator is detected (status must be "device"):
+
+  adb devices
+
+It appears as "emulator-5554".
+
+Build, install and start the app:
+
+  npx expo run:android
+
+(or "npm run android")
+
+The app opens on the emulator and the terminal keeps running the
+Metro dev server. Press "r" in the terminal to reload.
+
+If the phone is also connected, choose the emulator explicitly:
+
+  npx expo run:android --device emulator-5554
+
+Notes:
+- Start the emulator before running the command. If no device is
+  running, Expo tries to start one itself and can fail with
+  "It took too long to start the Android emulator".
+- The emulator can also run Expo Go: run "npx expo start" and press
+  "a" in the terminal (Expo Go is installed on the emulator
+  automatically).
+- The same build issues and fixes as method 3 apply
+  (see "Known Windows issue" above).
+- Closing the emulator window shuts it down. Data saved in the app
+  stays until the app is uninstalled or the emulator is wiped.
