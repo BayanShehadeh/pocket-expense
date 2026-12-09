@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '../components/common/Button';
 import { Card } from '../components/common/Card';
+import { ConfirmDialog } from '../components/common/ConfirmDialog';
 import { EmptyState } from '../components/common/EmptyState';
 import { ScreenContainer, STACK_SCREEN_EDGES } from '../components/common/ScreenContainer';
 import { getCategoryLabel } from '../constants/categories';
@@ -10,7 +11,6 @@ import { useTransaction, useTransactions } from '../hooks/useTransactions';
 import { colors, spacing, textStyles } from '../theme';
 import type { RootStackScreenProps } from '../types/navigation';
 import type { TransactionType } from '../types/transaction';
-import { confirmDestructive } from '../utils/confirm';
 import { formatLongDate } from '../utils/date';
 import { formatSignedAmount } from '../utils/money';
 
@@ -26,6 +26,7 @@ export function TransactionDetailsScreen({
   const { transactionId } = route.params;
   const transaction = useTransaction(transactionId);
   const { deleteTransaction } = useTransactions();
+  const [isConfirmVisible, setIsConfirmVisible] = useState(false);
   // Prevents a "not found" flash while the screen animates out after a delete.
   const [isDeleting, setIsDeleting] = useState(false);
 
@@ -44,18 +45,12 @@ export function TransactionDetailsScreen({
     );
   }
 
-  const handleDelete = () => {
-    confirmDestructive({
-      title: 'Delete transaction?',
-      message: 'This action cannot be undone.',
-      confirmLabel: 'Delete',
-      onConfirm: () => {
-        setIsDeleting(true);
-        // Totals and lists update automatically from the context.
-        deleteTransaction(transactionId);
-        navigation.goBack();
-      },
-    });
+  const handleConfirmDelete = () => {
+    setIsConfirmVisible(false);
+    setIsDeleting(true);
+    // Totals and lists update automatically from the context.
+    deleteTransaction(transactionId);
+    navigation.goBack();
   };
 
   const amountColor = transaction.type === 'income' ? colors.income : colors.expense;
@@ -84,8 +79,21 @@ export function TransactionDetailsScreen({
           label="Edit transaction"
           onPress={() => navigation.navigate('TransactionForm', { transactionId })}
         />
-        <Button label="Delete transaction" variant="danger" onPress={handleDelete} />
+        <Button
+          label="Delete transaction"
+          variant="danger"
+          onPress={() => setIsConfirmVisible(true)}
+        />
       </View>
+
+      <ConfirmDialog
+        visible={isConfirmVisible}
+        title="Delete transaction?"
+        message="This action cannot be undone."
+        confirmLabel="Delete"
+        onConfirm={handleConfirmDelete}
+        onCancel={() => setIsConfirmVisible(false)}
+      />
     </ScreenContainer>
   );
 }
