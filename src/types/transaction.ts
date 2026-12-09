@@ -6,7 +6,7 @@ export interface Transaction {
   /** Positive integer amount in cents. */
   amountCents: number;
   type: TransactionType;
-  /** Category id from constants/categories.ts. */
+  /** Preset category id from constants/categories.ts, or "custom:<Label>". */
   category: string;
   /** Local date in 'YYYY-MM-DD' format. Never in the future. */
   date: string;
