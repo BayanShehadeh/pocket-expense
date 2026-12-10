@@ -4,6 +4,7 @@ import { Button } from '../components/common/Button';
 import { EmptyState } from '../components/common/EmptyState';
 import { ScreenContainer } from '../components/common/ScreenContainer';
 import { ScreenHeader } from '../components/common/ScreenHeader';
+import { ThemeToggleButton } from '../components/common/ThemeToggleButton';
 import { SummaryCards } from '../components/transactions/SummaryCards';
 import { TransactionListItem } from '../components/transactions/TransactionListItem';
 import { useTransactionSummary } from '../hooks/useTransactionSummary';
@@ -20,7 +21,7 @@ export function DashboardScreen({ navigation }: MainTabScreenProps<'Dashboard'>)
 
   return (
     <ScreenContainer scrollable>
-      <ScreenHeader title="Dashboard" subtitle="Welcome back" />
+      <ScreenHeader title="Dashboard" subtitle="Welcome back" action={<ThemeToggleButton />} />
 
       <SummaryCards
         balanceCents={balanceCents}
