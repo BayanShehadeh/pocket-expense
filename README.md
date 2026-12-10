@@ -23,15 +23,27 @@ authentication and no external APIs. All data is stored on the device.
 
 ## Screenshots
 
-<!-- TODO: add real screenshots to docs/screenshots/ -->
+Taken on Android while following the acceptance scenarios from the assignment, in order.
 
-| Dashboard | History | Add transaction |
+| 1. First launch | 2. Add salary $2,000 | 3–4. Add three expenses |
 | --- | --- | --- |
-| ![Dashboard](docs/screenshots/dashboard.png) | ![History](docs/screenshots/history.png) | ![Add transaction](docs/screenshots/add-transaction.png) |
+| <img src="docs/screenshots/01-first-launch.png" width="230" alt="Dashboard on first launch, all totals $0"> | <img src="docs/screenshots/02-add-salary.png" width="230" alt="Balance and income $2,000"> | <img src="docs/screenshots/03-add-expenses.png" width="230" alt="Income $2,000, expenses $180, balance $1,820"> |
+| All totals are $0 and an empty state is shown. | Balance and income become $2,000. | Expenses $180, balance $1,820. |
 
-| Validation | Details | Delete confirmation |
+| 5. Edit Groceries $80 → $90 | 5. After the edit | 6. Delete Transport |
 | --- | --- | --- |
-| ![Validation errors](docs/screenshots/validation.png) | ![Details](docs/screenshots/details.png) | ![Delete confirmation](docs/screenshots/delete-confirmation.png) |
+| <img src="docs/screenshots/04-edit-transaction.png" width="230" alt="Edit form for Groceries"> | <img src="docs/screenshots/05-after-edit.png" width="230" alt="Balance $1,810"> | <img src="docs/screenshots/06-delete-confirmation.png" width="230" alt="Delete confirmation dialog"> |
+| The shared form, filled with the saved values. | Balance $1,810. | Confirmation before deleting. |
+
+| 6. After the delete | 9. Invalid input is not saved | Date picker |
+| --- | --- | --- |
+| <img src="docs/screenshots/07-after-delete.png" width="230" alt="Expenses $165, balance $1,835"> | <img src="docs/screenshots/08-validation.png" width="230" alt="Title is required error"> | <img src="docs/screenshots/09-date-picker.png" width="230" alt="Date picker with future dates disabled"> |
+| Expenses $165, balance $1,835. | Errors under the field and under the save button. | Future dates are disabled. |
+
+| History | 7. Search by title |
+| --- | --- |
+| <img src="docs/screenshots/10-history.png" width="230" alt="History screen with all transactions"> | <img src="docs/screenshots/11-history-search.png" width="230" alt="Search results"> |
+| All transactions, newest first, with search and type filter. | Search results update while typing. |
 
 ## Getting Started
 
