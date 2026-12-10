@@ -69,11 +69,23 @@ npx expo lint      # lint
 
 ## Tested Platforms
 
-<!-- TODO: fill in after the manual test -->
+| Platform | Device | How it was run | Result |
+| --- | --- | --- | --- |
+| Android (physical) | Samsung Galaxy A17 (SM-A175F) | Development build over USB (`npx expo run:android`) | ✅ Tested |
+| Android (physical) | Samsung Galaxy A17 (SM-A175F) | Expo Go, QR code (`npx expo start`) | ✅ Tested |
+| Android (emulator) | Pixel 8, Android API 37 | Development build (`npx expo run:android`) | ✅ Tested |
+| Web | Desktop browser on Windows 11 | `npx expo start --web` | ✅ Tested |
+| iOS | — | — | ❌ Not tested |
 
-- Android: _device / emulator and Android version_
-- iOS: _device / simulator, or "not tested"_
-- Web: _browser_
+The acceptance scenarios from the assignment (totals, add, edit, delete, search with type
+filter, persistence after restart and invalid input) were verified manually on the Android phone.
+
+**iOS was not tested:** building or simulating iOS requires a Mac, and no iPhone was available
+(development was done on Windows). The app uses only cross-platform APIs and libraries that
+support iOS (React Navigation, AsyncStorage, the native date picker with an inline iOS calendar,
+safe area handling, and the same keyboard handling on both platforms), and `app.json` defines an
+iOS `bundleIdentifier`. It can be checked on an iPhone with Expo Go by scanning the QR code from
+`npx expo start`.
 
 ## Tech Stack
 
@@ -92,6 +104,7 @@ npx expo lint      # lint
 | `@react-native-async-storage/async-storage` | Local storage so transactions survive app restarts |
 | `@react-native-community/datetimepicker` | Native date picker on Android and iOS |
 | `expo-crypto` | `randomUUID()` for transaction ids |
+| `@expo/vector-icons`, `expo-font` | Icons (tab bar, search, calendar, list items); `expo-font` loads the icon font in native builds |
 | `react-dom`, `react-native-web`, `@expo/metro-runtime` | Run the same app in a web browser |
 
 All packages were installed with `npx expo install` so the versions match the Expo SDK.
