@@ -1,4 +1,6 @@
 import { colors } from './colors';
+
+export { darkColors, lightColors, palettes, type ColorPalette, type ColorScheme } from './colors';
 import { radius } from './radius';
 import { shadows } from './shadows';
 import { spacing } from './spacing';
