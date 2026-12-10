@@ -28,6 +28,8 @@ export type MainTabScreenProps<T extends keyof MainTabParamList> = CompositeScre
 // Types useNavigation() globally without passing generics.
 declare global {
   namespace ReactNavigation {
+    // Must be an interface (not a type alias) so TypeScript merges it into React Navigation's types.
+    // eslint-disable-next-line @typescript-eslint/no-empty-object-type
     interface RootParamList extends RootStackParamList {}
   }
 }
