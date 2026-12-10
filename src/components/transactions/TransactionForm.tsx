@@ -10,7 +10,8 @@ import {
 } from 'react-native';
 
 import { useTransactionForm } from '../../hooks/useTransactionForm';
-import { colors, spacing, textStyles } from '../../theme';
+import { useThemedStyles } from '../../hooks/useTheme';
+import { spacing, textStyles, type ColorPalette } from '../../theme';
 import type { Transaction, TransactionInput } from '../../types/transaction';
 import { todayKey } from '../../utils/date';
 import { TITLE_MAX_LENGTH } from '../../utils/validation';
@@ -30,6 +31,7 @@ interface TransactionFormProps {
 
 /** Shared add / edit form. Must be rendered under a navigation header. */
 export function TransactionForm({ initialTransaction, submitLabel, onSubmit }: TransactionFormProps) {
+  const styles = useThemedStyles(createStyles);
   const { values, errors, formError, setField, submit } = useTransactionForm(initialTransaction);
   const amountRef = useRef<TextInputInstance>(null);
   // Expo apps are edge-to-edge, so the window does not resize for the keyboard:
@@ -117,17 +119,18 @@ export function TransactionForm({ initialTransaction, submitLabel, onSubmit }: T
   );
 }
 
-const styles = StyleSheet.create({
-  flex: {
-    flex: 1,
-  },
-  content: {
-    gap: spacing.lg,
-    paddingBottom: spacing.xl,
-  },
-  formError: {
-    ...textStyles.body,
-    color: colors.danger,
-    textAlign: 'center',
-  },
-});
+const createStyles = (colors: ColorPalette) =>
+  StyleSheet.create({
+    flex: {
+      flex: 1,
+    },
+    content: {
+      gap: spacing.lg,
+      paddingBottom: spacing.xl,
+    },
+    formError: {
+      ...textStyles.body,
+      color: colors.danger,
+      textAlign: 'center',
+    },
+  });

@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, fontSize, fontWeight, radius, shadows, spacing, textStyles } from '../../theme';
+import { useThemedStyles } from '../../hooks/useTheme';
+import { fontSize, fontWeight, radius, shadows, spacing, textStyles, type ColorPalette } from '../../theme';
 import type { TransactionSummary } from '../../types/transaction';
 import { formatMoney } from '../../utils/money';
 import { Card } from '../common/Card';
@@ -9,6 +10,7 @@ type SummaryCardsProps = TransactionSummary;
 
 /** Balance card plus income and expense totals (dashboard header). */
 export function SummaryCards({ balanceCents, incomeCents, expenseCents }: SummaryCardsProps) {
+  const styles = useThemedStyles(createStyles);
   const balance = formatMoney(balanceCents);
   const income = formatMoney(incomeCents);
   const expenses = formatMoney(expenseCents);
@@ -44,46 +46,47 @@ export function SummaryCards({ balanceCents, incomeCents, expenseCents }: Summar
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    gap: spacing.md,
-  },
-  balanceCard: {
-    backgroundColor: colors.primary,
-    borderRadius: radius.lg,
-    paddingHorizontal: spacing.xl,
-    paddingVertical: spacing.xl,
-    gap: spacing.sm,
-    ...shadows.raised,
-  },
-  balanceLabel: {
-    ...textStyles.body,
-    color: colors.onPrimaryMuted,
-  },
-  balanceAmount: {
-    ...textStyles.amountLarge,
-    color: colors.onPrimary,
-  },
-  row: {
-    flexDirection: 'row',
-    gap: spacing.md,
-  },
-  totalCard: {
-    flex: 1,
-  },
-  totalLabel: {
-    ...textStyles.body,
-    color: colors.textSecondary,
-    marginBottom: spacing.xs,
-  },
-  totalAmount: {
-    fontSize: fontSize.xl,
-    fontWeight: fontWeight.bold,
-  },
-  income: {
-    color: colors.income,
-  },
-  expense: {
-    color: colors.expense,
-  },
-});
+const createStyles = (colors: ColorPalette) =>
+  StyleSheet.create({
+    container: {
+      gap: spacing.md,
+    },
+    balanceCard: {
+      backgroundColor: colors.primary,
+      borderRadius: radius.lg,
+      paddingHorizontal: spacing.xl,
+      paddingVertical: spacing.xl,
+      gap: spacing.sm,
+      ...shadows.raised,
+    },
+    balanceLabel: {
+      ...textStyles.body,
+      color: colors.onPrimaryMuted,
+    },
+    balanceAmount: {
+      ...textStyles.amountLarge,
+      color: colors.onPrimary,
+    },
+    row: {
+      flexDirection: 'row',
+      gap: spacing.md,
+    },
+    totalCard: {
+      flex: 1,
+    },
+    totalLabel: {
+      ...textStyles.body,
+      color: colors.textSecondary,
+      marginBottom: spacing.xs,
+    },
+    totalAmount: {
+      fontSize: fontSize.xl,
+      fontWeight: fontWeight.bold,
+    },
+    income: {
+      color: colors.income,
+    },
+    expense: {
+      color: colors.expense,
+    },
+  });

@@ -1,6 +1,7 @@
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, radius, shadows, spacing, textStyles } from '../../theme';
+import { useThemedStyles } from '../../hooks/useTheme';
+import { radius, shadows, spacing, textStyles, type ColorPalette } from '../../theme';
 import { Button } from './Button';
 
 interface ConfirmDialogProps {
@@ -30,6 +31,7 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
+  const styles = useThemedStyles(createStyles);
   return (
     <Modal
       visible={visible}
@@ -64,35 +66,36 @@ export function ConfirmDialog({
   );
 }
 
-const styles = StyleSheet.create({
-  backdrop: {
-    flex: 1,
-    backgroundColor: colors.overlay,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: spacing.xl,
-  },
-  card: {
-    width: '100%',
-    maxWidth: MAX_DIALOG_WIDTH,
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: radius.lg,
-    padding: spacing.xl,
-    ...shadows.raised,
-  },
-  title: {
-    ...textStyles.sectionTitle,
-    color: colors.textPrimary,
-  },
-  message: {
-    ...textStyles.body,
-    color: colors.textSecondary,
-    marginTop: spacing.sm,
-  },
-  actions: {
-    marginTop: spacing.xl,
-    gap: spacing.md,
-  },
-});
+const createStyles = (colors: ColorPalette) =>
+  StyleSheet.create({
+    backdrop: {
+      flex: 1,
+      backgroundColor: colors.overlay,
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: spacing.xl,
+    },
+    card: {
+      width: '100%',
+      maxWidth: MAX_DIALOG_WIDTH,
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderWidth: 1,
+      borderRadius: radius.lg,
+      padding: spacing.xl,
+      ...shadows.raised,
+    },
+    title: {
+      ...textStyles.sectionTitle,
+      color: colors.textPrimary,
+    },
+    message: {
+      ...textStyles.body,
+      color: colors.textSecondary,
+      marginTop: spacing.sm,
+    },
+    actions: {
+      marginTop: spacing.xl,
+      gap: spacing.md,
+    },
+  });

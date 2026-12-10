@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { colors, radius, spacing, textStyles } from '../../theme';
+import { radius, spacing, textStyles, type ColorPalette } from '../../theme';
 
 /** Props shared by DateField (iOS/Android) and DateField.web. */
 export interface DateFieldProps {
@@ -15,34 +15,35 @@ export interface DateFieldProps {
 
 export const DATE_FIELD_MIN_HEIGHT = 48;
 
-export const dateFieldStyles = StyleSheet.create({
-  container: {
-    gap: spacing.xs,
-  },
-  label: {
-    ...textStyles.label,
-    color: colors.textSecondary,
-  },
-  field: {
-    minHeight: DATE_FIELD_MIN_HEIGHT,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: spacing.md,
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: radius.md,
-  },
-  fieldError: {
-    borderColor: colors.danger,
-  },
-  value: {
-    ...textStyles.body,
-    color: colors.textPrimary,
-  },
-  error: {
-    ...textStyles.caption,
-    color: colors.danger,
-  },
-});
+export const createDateFieldStyles = (colors: ColorPalette) =>
+  StyleSheet.create({
+    container: {
+      gap: spacing.xs,
+    },
+    label: {
+      ...textStyles.label,
+      color: colors.textSecondary,
+    },
+    field: {
+      minHeight: DATE_FIELD_MIN_HEIGHT,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      paddingHorizontal: spacing.md,
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderWidth: 1,
+      borderRadius: radius.md,
+    },
+    fieldError: {
+      borderColor: colors.danger,
+    },
+    value: {
+      ...textStyles.body,
+      color: colors.textPrimary,
+    },
+    error: {
+      ...textStyles.caption,
+      color: colors.danger,
+    },
+  });

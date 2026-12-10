@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text } from 'react-native';
 
-import { colors, radius, spacing, textStyles } from '../../theme';
+import { useTheme } from '../../hooks/useTheme';
+import { radius, spacing, textStyles, type ColorPalette } from '../../theme';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'danger';
 
@@ -14,11 +15,16 @@ interface ButtonProps {
 
 const MIN_TOUCH_HEIGHT = 48;
 
-const variantStyles = {
-  primary: { background: colors.primary, pressed: colors.primaryPressed, text: colors.onPrimary },
-  secondary: { background: colors.primarySoft, pressed: colors.border, text: colors.primary },
-  danger: { background: colors.danger, pressed: colors.dangerPressed, text: colors.onDanger },
-} as const;
+function getVariantColors(colors: ColorPalette, variant: ButtonVariant) {
+  switch (variant) {
+    case 'secondary':
+      return { background: colors.primarySoft, pressed: colors.border, text: colors.primary };
+    case 'danger':
+      return { background: colors.danger, pressed: colors.dangerPressed, text: colors.onDanger };
+    default:
+      return { background: colors.primary, pressed: colors.primaryPressed, text: colors.onPrimary };
+  }
+}
 
 export function Button({
   label,
@@ -27,7 +33,8 @@ export function Button({
   disabled = false,
   accessibilityHint,
 }: ButtonProps) {
-  const palette = variantStyles[variant];
+  const { colors } = useTheme();
+  const palette = getVariantColors(colors, variant);
 
   return (
     <Pressable

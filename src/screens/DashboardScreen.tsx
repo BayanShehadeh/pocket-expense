@@ -7,10 +7,12 @@ import { ScreenHeader } from '../components/common/ScreenHeader';
 import { SummaryCards } from '../components/transactions/SummaryCards';
 import { TransactionListItem } from '../components/transactions/TransactionListItem';
 import { useTransactionSummary } from '../hooks/useTransactionSummary';
-import { colors, spacing, textStyles } from '../theme';
+import { useThemedStyles } from '../hooks/useTheme';
+import { spacing, textStyles, type ColorPalette } from '../theme';
 import type { MainTabScreenProps } from '../types/navigation';
 
 export function DashboardScreen({ navigation }: MainTabScreenProps<'Dashboard'>) {
+  const styles = useThemedStyles(createStyles);
   const { balanceCents, incomeCents, expenseCents, recentTransactions } = useTransactionSummary();
 
   const openDetails = (transactionId: string) =>
@@ -51,18 +53,19 @@ export function DashboardScreen({ navigation }: MainTabScreenProps<'Dashboard'>)
   );
 }
 
-const styles = StyleSheet.create({
-  actions: {
-    gap: spacing.sm,
-    marginTop: spacing.lg,
-    marginBottom: spacing.xl,
-  },
-  sectionTitle: {
-    ...textStyles.sectionTitle,
-    color: colors.textPrimary,
-    marginBottom: spacing.md,
-  },
-  list: {
-    gap: spacing.sm,
-  },
-});
+const createStyles = (colors: ColorPalette) =>
+  StyleSheet.create({
+    actions: {
+      gap: spacing.sm,
+      marginTop: spacing.lg,
+      marginBottom: spacing.xl,
+    },
+    sectionTitle: {
+      ...textStyles.sectionTitle,
+      color: colors.textPrimary,
+      marginBottom: spacing.md,
+    },
+    list: {
+      gap: spacing.sm,
+    },
+  });

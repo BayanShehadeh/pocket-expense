@@ -1,7 +1,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
-import { colors, fontSize, radius, spacing, textStyles } from '../../theme';
+import { useTheme, useThemedStyles } from '../../hooks/useTheme';
+import { fontSize, radius, spacing, textStyles, type ColorPalette } from '../../theme';
 
 interface SearchFieldProps {
   value: string;
@@ -13,6 +14,8 @@ const MIN_INPUT_HEIGHT = 48;
 
 /** Search input with a leading icon and a clear (×) button when it has text. */
 export function SearchField({ value, onChangeText, placeholder = 'Search' }: SearchFieldProps) {
+  const styles = useThemedStyles(createStyles);
+  const { colors } = useTheme();
   return (
     <View style={styles.container}>
       <Ionicons name="search" size={fontSize.lg} color={colors.textMuted} />
@@ -42,22 +45,23 @@ export function SearchField({ value, onChangeText, placeholder = 'Search' }: Sea
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    minHeight: MIN_INPUT_HEIGHT,
-    paddingHorizontal: spacing.md,
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: radius.md,
-  },
-  input: {
-    ...textStyles.body,
-    flex: 1,
-    color: colors.textPrimary,
-    paddingVertical: spacing.sm,
-  },
-});
+const createStyles = (colors: ColorPalette) =>
+  StyleSheet.create({
+    container: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.sm,
+      minHeight: MIN_INPUT_HEIGHT,
+      paddingHorizontal: spacing.md,
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderWidth: 1,
+      borderRadius: radius.md,
+    },
+    input: {
+      ...textStyles.body,
+      flex: 1,
+      color: colors.textPrimary,
+      paddingVertical: spacing.sm,
+    },
+  });

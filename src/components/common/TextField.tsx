@@ -8,7 +8,8 @@ import {
   type TextInputProps,
 } from 'react-native';
 
-import { colors, radius, spacing, textStyles } from '../../theme';
+import { useTheme, useThemedStyles } from '../../hooks/useTheme';
+import { radius, spacing, textStyles, type ColorPalette } from '../../theme';
 
 interface TextFieldProps extends Omit<TextInputProps, 'style'> {
   label: string;
@@ -23,6 +24,8 @@ const MULTILINE_MIN_HEIGHT = 96;
 
 /** Labeled text input with an inline error message. */
 export function TextField({ label, error, ref, multiline, ...inputProps }: TextFieldProps) {
+  const styles = useThemedStyles(createStyles);
+  const { colors } = useTheme();
   const hasError = Boolean(error);
 
   return (
@@ -46,35 +49,36 @@ export function TextField({ label, error, ref, multiline, ...inputProps }: TextF
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    gap: spacing.xs,
-  },
-  label: {
-    ...textStyles.label,
-    color: colors.textSecondary,
-  },
-  input: {
-    ...textStyles.body,
-    minHeight: MIN_INPUT_HEIGHT,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-    color: colors.textPrimary,
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: radius.md,
-  },
-  multiline: {
-    minHeight: MULTILINE_MIN_HEIGHT,
-    paddingTop: spacing.md,
-    textAlignVertical: 'top',
-  },
-  inputError: {
-    borderColor: colors.danger,
-  },
-  error: {
-    ...textStyles.caption,
-    color: colors.danger,
-  },
-});
+const createStyles = (colors: ColorPalette) =>
+  StyleSheet.create({
+    container: {
+      gap: spacing.xs,
+    },
+    label: {
+      ...textStyles.label,
+      color: colors.textSecondary,
+    },
+    input: {
+      ...textStyles.body,
+      minHeight: MIN_INPUT_HEIGHT,
+      paddingHorizontal: spacing.md,
+      paddingVertical: spacing.sm,
+      color: colors.textPrimary,
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderWidth: 1,
+      borderRadius: radius.md,
+    },
+    multiline: {
+      minHeight: MULTILINE_MIN_HEIGHT,
+      paddingTop: spacing.md,
+      textAlignVertical: 'top',
+    },
+    inputError: {
+      borderColor: colors.danger,
+    },
+    error: {
+      ...textStyles.caption,
+      color: colors.danger,
+    },
+  });

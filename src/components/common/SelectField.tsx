@@ -1,7 +1,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, fontSize, radius, spacing, textStyles } from '../../theme';
+import { useTheme, useThemedStyles } from '../../hooks/useTheme';
+import { fontSize, radius, spacing, textStyles, type ColorPalette } from '../../theme';
 
 interface SelectFieldProps {
   label: string;
@@ -17,6 +18,8 @@ const MIN_FIELD_HEIGHT = 48;
 
 /** Looks like a text input; tapping it opens a list of options (e.g. a bottom sheet). */
 export function SelectField({ label, value, placeholder, onPress, error }: SelectFieldProps) {
+  const styles = useThemedStyles(createStyles);
+  const { colors } = useTheme();
   const hasValue = value !== undefined && value !== '';
 
   return (
@@ -43,39 +46,40 @@ export function SelectField({ label, value, placeholder, onPress, error }: Selec
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    gap: spacing.xs,
-  },
-  label: {
-    ...textStyles.label,
-    color: colors.textSecondary,
-  },
-  field: {
-    minHeight: MIN_FIELD_HEIGHT,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: spacing.sm,
-    paddingHorizontal: spacing.md,
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: radius.md,
-  },
-  fieldError: {
-    borderColor: colors.danger,
-  },
-  value: {
-    ...textStyles.body,
-    flex: 1,
-    color: colors.textPrimary,
-  },
-  placeholder: {
-    color: colors.placeholder,
-  },
-  error: {
-    ...textStyles.caption,
-    color: colors.danger,
-  },
-});
+const createStyles = (colors: ColorPalette) =>
+  StyleSheet.create({
+    container: {
+      gap: spacing.xs,
+    },
+    label: {
+      ...textStyles.label,
+      color: colors.textSecondary,
+    },
+    field: {
+      minHeight: MIN_FIELD_HEIGHT,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: spacing.sm,
+      paddingHorizontal: spacing.md,
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderWidth: 1,
+      borderRadius: radius.md,
+    },
+    fieldError: {
+      borderColor: colors.danger,
+    },
+    value: {
+      ...textStyles.body,
+      flex: 1,
+      color: colors.textPrimary,
+    },
+    placeholder: {
+      color: colors.placeholder,
+    },
+    error: {
+      ...textStyles.caption,
+      color: colors.danger,
+    },
+  });

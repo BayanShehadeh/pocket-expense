@@ -3,15 +3,18 @@ import DateTimePicker, { DateTimePickerAndroid } from '@react-native-community/d
 import { useState } from 'react';
 import { Platform, Pressable, Text, View } from 'react-native';
 
-import { colors, fontSize } from '../../theme';
+import { useTheme, useThemedStyles } from '../../hooks/useTheme';
+import { fontSize } from '../../theme';
 import { formatLongDate, isValidDateKey, parseDateKey, todayKey, toDateKey } from '../../utils/date';
-import { dateFieldStyles as styles, type DateFieldProps } from './dateField.shared';
+import { createDateFieldStyles, type DateFieldProps } from './dateField.shared';
 
 /**
  * Date input for iOS and Android (the web version lives in DateField.web.tsx).
  * Android opens the native date dialog; iOS shows an inline calendar under the field.
  */
 export function DateField({ label, value, onChange, maximumDate, error }: DateFieldProps) {
+  const styles = useThemedStyles(createDateFieldStyles);
+  const { colors, isDark } = useTheme();
   const [isIosPickerOpen, setIsIosPickerOpen] = useState(false);
 
   const selectedDate = parseDateKey(isValidDateKey(value) ? value : todayKey());
@@ -58,7 +61,7 @@ export function DateField({ label, value, onChange, maximumDate, error }: DateFi
           display="inline"
           maximumDate={maxDate}
           accentColor={colors.primary}
-          themeVariant="light"
+          themeVariant={isDark ? 'dark' : 'light'}
           onValueChange={(_event, date) => handleSelect(date)}
         />
       ) : null}

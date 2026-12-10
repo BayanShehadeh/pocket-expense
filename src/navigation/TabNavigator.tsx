@@ -3,8 +3,8 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import type { ComponentProps } from 'react';
 
 import { DashboardScreen } from '../screens/DashboardScreen';
+import { useTheme } from '../hooks/useTheme';
 import { HistoryScreen } from '../screens/HistoryScreen';
-import { colors } from '../theme';
 import type { MainTabParamList } from '../types/navigation';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
@@ -17,6 +17,7 @@ const TAB_ICONS: Record<keyof MainTabParamList, { active: IconName; inactive: Ic
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
 export function TabNavigator() {
+  const { colors } = useTheme();
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({

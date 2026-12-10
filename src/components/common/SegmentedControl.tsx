@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, radius, spacing, textStyles } from '../../theme';
+import { useThemedStyles } from '../../hooks/useTheme';
+import { radius, spacing, textStyles, type ColorPalette } from '../../theme';
 
 export interface SegmentOption<T extends string> {
   value: T;
@@ -24,6 +25,7 @@ export function SegmentedControl<T extends string>({
   onChange,
   accessibilityLabel,
 }: SegmentedControlProps<T>) {
+  const styles = useThemedStyles(createStyles);
   return (
     <View style={styles.container} accessibilityRole="tablist" accessibilityLabel={accessibilityLabel}>
       {options.map((option) => {
@@ -47,34 +49,35 @@ export function SegmentedControl<T extends string>({
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-    gap: spacing.sm,
-  },
-  segment: {
-    flex: 1,
-    minHeight: MIN_SEGMENT_HEIGHT,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: spacing.sm,
-    borderRadius: radius.md,
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderWidth: 1,
-  },
-  segmentPressed: {
-    backgroundColor: colors.primarySoft,
-  },
-  segmentSelected: {
-    backgroundColor: colors.primary,
-    borderColor: colors.primary,
-  },
-  label: {
-    ...textStyles.label,
-    color: colors.textSecondary,
-  },
-  labelSelected: {
-    color: colors.onPrimary,
-  },
-});
+const createStyles = (colors: ColorPalette) =>
+  StyleSheet.create({
+    container: {
+      flexDirection: 'row',
+      gap: spacing.sm,
+    },
+    segment: {
+      flex: 1,
+      minHeight: MIN_SEGMENT_HEIGHT,
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingHorizontal: spacing.sm,
+      borderRadius: radius.md,
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderWidth: 1,
+    },
+    segmentPressed: {
+      backgroundColor: colors.primarySoft,
+    },
+    segmentSelected: {
+      backgroundColor: colors.primary,
+      borderColor: colors.primary,
+    },
+    label: {
+      ...textStyles.label,
+      color: colors.textSecondary,
+    },
+    labelSelected: {
+      color: colors.onPrimary,
+    },
+  });

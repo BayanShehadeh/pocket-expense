@@ -21,7 +21,8 @@ import {
   type Category,
 } from '../../constants/categories';
 import { useCategoryOptions } from '../../hooks/useCategoryOptions';
-import { colors, fontSize, radius, spacing, textStyles } from '../../theme';
+import { useTheme, useThemedStyles } from '../../hooks/useTheme';
+import { fontSize, radius, spacing, textStyles, type ColorPalette } from '../../theme';
 import type { TransactionType } from '../../types/transaction';
 import { Button } from '../common/Button';
 import { TextField } from '../common/TextField';
@@ -46,6 +47,8 @@ const CLOSE_BUTTON_HIT_SLOP = 12;
  * and an "Add new category" input. The gray overlay fades in while the sheet slides up.
  */
 export function CategoryPicker({ visible, type, value, onSelect, onClose }: CategoryPickerProps) {
+  const styles = useThemedStyles(createStyles);
+  const { colors } = useTheme();
   const { presets, custom } = useCategoryOptions(type);
   const insets = useSafeAreaInsets();
   const { height: windowHeight } = useWindowDimensions();
@@ -223,74 +226,75 @@ export function CategoryPicker({ visible, type, value, onSelect, onClose }: Cate
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'flex-end',
-  },
-  overlay: {
-    backgroundColor: colors.overlay,
-  },
-  sheet: {
-    maxHeight: SHEET_MAX_HEIGHT,
-    backgroundColor: colors.surface,
-    borderTopLeftRadius: radius.lg,
-    borderTopRightRadius: radius.lg,
-    paddingTop: spacing.lg,
-    paddingHorizontal: spacing.lg,
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginBottom: spacing.sm,
-  },
-  title: {
-    ...textStyles.sectionTitle,
-    color: colors.textPrimary,
-  },
-  closeButton: {
-    padding: spacing.xs,
-    borderRadius: radius.pill,
-  },
-  closeButtonPressed: {
-    backgroundColor: colors.background,
-  },
-  sectionTitle: {
-    ...textStyles.label,
-    color: colors.textSecondary,
-    marginTop: spacing.lg,
-    marginBottom: spacing.xs,
-  },
-  row: {
-    minHeight: ROW_MIN_HEIGHT,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: spacing.sm,
-  },
-  rowDivider: {
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.border,
-  },
-  rowPressed: {
-    backgroundColor: colors.background,
-  },
-  rowLabel: {
-    ...textStyles.body,
-    flex: 1,
-    color: colors.textPrimary,
-  },
-  rowLabelSelected: {
-    ...textStyles.bodyStrong,
-    color: colors.primary,
-  },
-  addLabel: {
-    ...textStyles.bodyStrong,
-    color: colors.primary,
-  },
-  addForm: {
-    marginTop: spacing.md,
-    gap: spacing.md,
-  },
-});
+const createStyles = (colors: ColorPalette) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      justifyContent: 'flex-end',
+    },
+    overlay: {
+      backgroundColor: colors.overlay,
+    },
+    sheet: {
+      maxHeight: SHEET_MAX_HEIGHT,
+      backgroundColor: colors.surface,
+      borderTopLeftRadius: radius.lg,
+      borderTopRightRadius: radius.lg,
+      paddingTop: spacing.lg,
+      paddingHorizontal: spacing.lg,
+    },
+    header: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      marginBottom: spacing.sm,
+    },
+    title: {
+      ...textStyles.sectionTitle,
+      color: colors.textPrimary,
+    },
+    closeButton: {
+      padding: spacing.xs,
+      borderRadius: radius.pill,
+    },
+    closeButtonPressed: {
+      backgroundColor: colors.background,
+    },
+    sectionTitle: {
+      ...textStyles.label,
+      color: colors.textSecondary,
+      marginTop: spacing.lg,
+      marginBottom: spacing.xs,
+    },
+    row: {
+      minHeight: ROW_MIN_HEIGHT,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      paddingHorizontal: spacing.sm,
+    },
+    rowDivider: {
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderBottomColor: colors.border,
+    },
+    rowPressed: {
+      backgroundColor: colors.background,
+    },
+    rowLabel: {
+      ...textStyles.body,
+      flex: 1,
+      color: colors.textPrimary,
+    },
+    rowLabelSelected: {
+      ...textStyles.bodyStrong,
+      color: colors.primary,
+    },
+    addLabel: {
+      ...textStyles.bodyStrong,
+      color: colors.primary,
+    },
+    addForm: {
+      marginTop: spacing.md,
+      gap: spacing.md,
+    },
+  });

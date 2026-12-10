@@ -4,10 +4,13 @@
 import type { CSSProperties } from 'react';
 import { Text, View } from 'react-native';
 
-import { colors, fontSize, radius, spacing } from '../../theme';
-import { DATE_FIELD_MIN_HEIGHT, dateFieldStyles as styles, type DateFieldProps } from './dateField.shared';
+import { useTheme, useThemedStyles } from '../../hooks/useTheme';
+import { fontSize, radius, spacing } from '../../theme';
+import { createDateFieldStyles, DATE_FIELD_MIN_HEIGHT, type DateFieldProps } from './dateField.shared';
 
 export function DateField({ label, value, onChange, maximumDate, error }: DateFieldProps) {
+  const styles = useThemedStyles(createDateFieldStyles);
+  const { colors, isDark } = useTheme();
   const inputStyle: CSSProperties = {
     minHeight: DATE_FIELD_MIN_HEIGHT,
     boxSizing: 'border-box',
@@ -20,6 +23,8 @@ export function DateField({ label, value, onChange, maximumDate, error }: DateFi
     backgroundColor: colors.surface,
     border: `1px solid ${error ? colors.danger : colors.border}`,
     borderRadius: radius.md,
+    // Makes the browser draw the calendar icon and popup in the matching theme.
+    colorScheme: isDark ? 'dark' : 'light',
   };
 
   return (

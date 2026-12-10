@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, spacing, textStyles } from '../../theme';
+import { useThemedStyles } from '../../hooks/useTheme';
+import { spacing, textStyles, type ColorPalette } from '../../theme';
 import { Button } from './Button';
 import { Card } from './Card';
 
@@ -14,6 +15,7 @@ interface EmptyStateProps {
 
 /** Friendly message shown instead of an empty list. */
 export function EmptyState({ title, message, actionLabel, onAction }: EmptyStateProps) {
+  const styles = useThemedStyles(createStyles);
   return (
     <Card>
       <View style={styles.content}>
@@ -29,23 +31,24 @@ export function EmptyState({ title, message, actionLabel, onAction }: EmptyState
   );
 }
 
-const styles = StyleSheet.create({
-  content: {
-    alignItems: 'center',
-    paddingVertical: spacing.md,
-    gap: spacing.sm,
-  },
-  title: {
-    ...textStyles.sectionTitle,
-    color: colors.textPrimary,
-    textAlign: 'center',
-  },
-  message: {
-    ...textStyles.body,
-    color: colors.textSecondary,
-    textAlign: 'center',
-  },
-  action: {
-    marginTop: spacing.md,
-  },
-});
+const createStyles = (colors: ColorPalette) =>
+  StyleSheet.create({
+    content: {
+      alignItems: 'center',
+      paddingVertical: spacing.md,
+      gap: spacing.sm,
+    },
+    title: {
+      ...textStyles.sectionTitle,
+      color: colors.textPrimary,
+      textAlign: 'center',
+    },
+    message: {
+      ...textStyles.body,
+      color: colors.textSecondary,
+      textAlign: 'center',
+    },
+    action: {
+      marginTop: spacing.md,
+    },
+  });

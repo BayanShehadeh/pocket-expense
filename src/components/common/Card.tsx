@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { colors, radius, shadows, spacing } from '../../theme';
+import { useThemedStyles } from '../../hooks/useTheme';
+import { radius, shadows, spacing, type ColorPalette } from '../../theme';
 
 interface CardProps {
   children: ReactNode;
@@ -9,24 +10,27 @@ interface CardProps {
   style?: StyleProp<ViewStyle>;
 }
 
-/** White surface with border, rounded corners and a soft shadow. */
+/** White (or dark) surface with border, rounded corners and a soft shadow. */
 export function Card({ children, style }: CardProps) {
+  const styles = useThemedStyles(createStyles);
   return <View style={[styles.card, style]}>{children}</View>;
 }
 
-export const cardStyles = StyleSheet.create({
-  surface: {
+/** The card look without padding, for components that lay out their own content. */
+export function cardSurfaceStyle(colors: ColorPalette): ViewStyle {
+  return {
     backgroundColor: colors.surface,
     borderColor: colors.border,
     borderWidth: 1,
     borderRadius: radius.lg,
     ...shadows.card,
-  },
-});
+  };
+}
 
-const styles = StyleSheet.create({
-  card: {
-    ...cardStyles.surface,
-    padding: spacing.lg,
-  },
-});
+const createStyles = (colors: ColorPalette) =>
+  StyleSheet.create({
+    card: {
+      ...cardSurfaceStyle(colors),
+      padding: spacing.lg,
+    },
+  });

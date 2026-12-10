@@ -63,7 +63,4 @@ export const palettes: Record<ColorScheme, ColorPalette> = {
   dark: darkColors,
 };
 
-/** @deprecated Temporary alias while components move to useTheme(). Removed in a later step. */
-export const colors = lightColors;
-
 export type ColorName = keyof ColorPalette;
