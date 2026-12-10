@@ -18,6 +18,8 @@ authentication and no external APIs. All data is stored on the device.
 - **Details:** all saved fields, edit, and delete with a confirmation dialog.
 - **Empty states:** a first-use message, and a "no matches" message with a "Reset filters" button.
 - **Local persistence:** transactions remain after closing and reopening the app.
+- **Dark mode (bonus):** follows the phone's light / dark setting on first launch; a sun / moon
+  button on the Dashboard switches the theme, and the choice is remembered after restart.
 
 ## Screenshots
 
@@ -117,9 +119,9 @@ src/
   types/          Transaction model and navigation param types
   constants/      income and expense categories
   utils/          pure functions: money, dates, validation, totals/sort/filter
-  services/       AsyncStorage read/write
-  context/        TransactionsContext (state + actions + persistence)
-  hooks/          useTransactions, useTransactionSummary, useTransactionFilters, useTransactionForm
+  services/       AsyncStorage read/write (transactions, theme preference)
+  context/        TransactionsContext (state + actions + persistence), ThemeContext (light / dark)
+  hooks/          useTheme, useTransactions, useTransactionSummary, useTransactionFilters, useTransactionForm
   components/     common/ (reusable UI) and transactions/ (transaction-specific UI)
   navigation/     root stack, tabs, navigation theme
   screens/        Dashboard, History, TransactionForm, TransactionDetails
@@ -159,6 +161,10 @@ Screens only compose components and hooks. Business logic lives in `utils/` and 
   matches the app's design and looks the same on Android, iOS and web.
 - **Platform-specific file for web.** The native date picker does not work on web, so
   `DateField.web.tsx` uses `<input type="date">`. Metro picks the `.web` file automatically.
+- **Theming with a palette per scheme.** `lightColors` and `darkColors` share the same keys.
+  A `ThemeProvider` picks the palette (saved choice first, otherwise the system setting) and
+  components build their styles from it with `useThemedStyles`, so every screen, the navigation
+  bar, the status bar and the date picker switch together without restarting the app.
 - **AsyncStorage instead of MMKV or SQLite.** It works in Expo Go without a development build and
   is fast enough for a personal transaction list.
 
@@ -176,6 +182,5 @@ Screens only compose components and hooks. Business logic lives in `utils/` and 
 - **Search by title only:** search does not include the description or category.
 - **Full list is saved on every change:** fine for a personal tracker, but would need a database
   (e.g. SQLite) for very large numbers of transactions.
-- **Light theme only.**
 - **Web:** the date input uses the browser's native date picker, so it looks different from
   the mobile version.

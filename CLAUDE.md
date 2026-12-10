@@ -15,7 +15,8 @@ Build ONLY the mandatory features:
 - Details: all fields, edit, delete with confirmation.
 - Empty states (first use + "no matches" with reset filters), validation, local persistence.
 
-Do NOT build bonus features: dark mode, monthly statistics, category charts,
+The only bonus feature built is dark mode (see Theme below). Do NOT build the other bonus
+features: monthly statistics, category charts,
 currency selection, CSV export, unit tests. Do NOT add a toast/snackbar component.
 
 ## Stack
@@ -38,14 +39,14 @@ src/
   types/              transaction.ts, navigation.ts
   constants/          categories.ts
   utils/              money.ts, date.ts, validation.ts, transactions.ts
-  services/storage/   transactionStorage.ts
-  context/            TransactionsContext.tsx
-  hooks/              useTransactions.ts, useTransactionSummary.ts,
+  services/storage/   transactionStorage.ts, themeStorage.ts
+  context/            TransactionsContext.tsx, ThemeContext.tsx
+  hooks/              useTheme.ts, useTransactions.ts, useTransactionSummary.ts,
                       useTransactionFilters.ts, useTransactionForm.ts, useCategoryOptions.ts
   components/
     common/           Button, TextField, SearchField, SelectField, SegmentedControl, Card,
                       EmptyState, ScreenContainer, ScreenHeader, LoadingView, ConfirmDialog,
-                      DateField (+ DateField.web, dateField.shared)
+                      DateField (+ DateField.web, dateField.shared), ThemeToggleButton
     transactions/     TransactionListItem, TransactionForm, SummaryCards,
                       CategoryField, CategoryPicker, TypeToggle
   navigation/         RootNavigator.tsx (hydration gate + stack), TabNavigator.tsx,
@@ -153,6 +154,17 @@ RootStack (native-stack)
   mockup: white card on a gray overlay, red "Delete" button first, light "Cancel" button second.
   It looks the same on Android, iOS and web (the native `Alert.alert` cannot be styled).
   Cancel, a tap outside the card and the Android back button close it without deleting.
+
+### Theme (light / dark)
+- `ThemeProvider` (`context/ThemeContext.tsx`): on first launch it follows the phone's
+  appearance (`useColorScheme`); the ☀️/🌙 `ThemeToggleButton` on the Dashboard header switches
+  the theme and saves the choice in AsyncStorage (key `pocket-expense/theme/v1`), which then
+  overrides the system setting.
+- `useTheme()` returns `{ scheme, isDark, colors, toggleScheme }`. Components never import a
+  static palette: styles are built with `useThemedStyles(createStyles)` where
+  `createStyles = (colors: ColorPalette) => StyleSheet.create({...})` is defined at module level.
+- `lightColors` and `darkColors` in `theme/colors.ts` have the same keys (`ColorPalette`).
+  The navigation theme, status bar and date picker follow the active scheme.
 
 ### Code style
 - Code, file names and comments in English.
