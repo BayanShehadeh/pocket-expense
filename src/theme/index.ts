@@ -1,21 +1,11 @@
-import { colors } from './colors';
-
-export { darkColors, lightColors, palettes, type ColorPalette, type ColorScheme } from './colors';
+import { colors, darkColors, lightColors, palettes } from './colors';
 import { radius } from './radius';
 import { shadows } from './shadows';
 import { spacing } from './spacing';
 import { fontSize, fontWeight, textStyles } from './typography';
 
-export { colors, radius, shadows, spacing, fontSize, fontWeight, textStyles };
+export type { ColorPalette, ColorScheme } from './colors';
 
-export const theme = {
-  colors,
-  spacing,
-  radius,
-  shadows,
-  fontSize,
-  fontWeight,
-  textStyles,
-} as const;
-
-export type Theme = typeof theme;
+// Colors depend on the light / dark theme: components read them with useTheme().
+export { colors, darkColors, lightColors, palettes };
+export { radius, shadows, spacing, fontSize, fontWeight, textStyles };
