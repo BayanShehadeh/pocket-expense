@@ -82,12 +82,23 @@ npx expo lint      # lint
 The acceptance scenarios from the assignment (totals, add, edit, delete, search with type
 filter, persistence after restart and invalid input) were verified manually on the Android phone.
 
-**iOS was not tested:** building or simulating iOS requires a Mac, and no iPhone was available
-(development was done on Windows). The app uses only cross-platform APIs and libraries that
-support iOS (React Navigation, AsyncStorage, the native date picker with an inline iOS calendar,
-safe area handling, and the same keyboard handling on both platforms), and `app.json` defines an
-iOS `bundleIdentifier`. It can be checked on an iPhone with Expo Go by scanning the QR code from
-`npx expo start`.
+### About iOS
+
+**iOS was not tested.** I searched for a way to test the app on iOS, but could not find one
+that works in my setup:
+
+- The iOS Simulator is part of Xcode, which runs only on a Mac. I develop on Windows.
+- I did not have an iPhone to run the app with Expo Go.
+- Testing in the web browser does not count as an iOS test, because the web version uses
+  different components (for example, the browser date input instead of the iOS date picker).
+
+**The good news:** every library used in the app officially supports iOS (React Navigation,
+AsyncStorage, the date picker, safe area handling, Expo modules), and the code has no
+Android-only parts. The same code already works on Android and on the web, so it is expected
+to work on iOS as well.
+
+To check it on an iPhone: install Expo Go, run `npx expo start` and scan the QR code with the
+iPhone camera.
 
 ## Tech Stack
 
