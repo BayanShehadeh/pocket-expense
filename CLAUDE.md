@@ -43,7 +43,7 @@ src/
   hooks/              useTransactions.ts, useTransactionSummary.ts,
                       useTransactionFilters.ts, useTransactionForm.ts, useCategoryOptions.ts
   components/
-    common/           Button, TextField, SearchField, SelectField, Chip, SegmentedControl, Card,
+    common/           Button, TextField, SearchField, SelectField, SegmentedControl, Card,
                       EmptyState, ScreenContainer, ScreenHeader, LoadingView, ConfirmDialog,
                       DateField (+ DateField.web, dateField.shared)
     transactions/     TransactionListItem, TransactionForm, SummaryCards,
