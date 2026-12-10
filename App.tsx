@@ -1,16 +1,26 @@
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { ThemeProvider } from './src/context/ThemeContext';
 import { TransactionsProvider } from './src/context/TransactionsContext';
+import { useTheme } from './src/hooks/useTheme';
 import { RootNavigator } from './src/navigation/RootNavigator';
 
 export default function App() {
   return (
     <SafeAreaProvider>
-      <TransactionsProvider>
-        <StatusBar style="dark" />
-        <RootNavigator />
-      </TransactionsProvider>
+      <ThemeProvider>
+        <TransactionsProvider>
+          <ThemedStatusBar />
+          <RootNavigator />
+        </TransactionsProvider>
+      </ThemeProvider>
     </SafeAreaProvider>
   );
+}
+
+/** Dark status bar icons on the light theme, light icons on the dark theme. */
+function ThemedStatusBar() {
+  const { isDark } = useTheme();
+  return <StatusBar style={isDark ? 'light' : 'dark'} />;
 }
