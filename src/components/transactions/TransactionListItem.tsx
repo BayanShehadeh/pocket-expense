@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { getCategoryLabel } from '../../constants/categories';
+import { useCurrency } from '../../hooks/useCurrency';
 import { useTheme, useThemedStyles } from '../../hooks/useTheme';
 import { fontSize, radius, spacing, textStyles, type ColorPalette } from '../../theme';
 import type { Transaction } from '../../types/transaction';
@@ -20,8 +21,9 @@ const ICON_BOX_SIZE = 40;
 export function TransactionListItem({ transaction, onPress }: TransactionListItemProps) {
   const styles = useThemedStyles(createStyles);
   const { colors } = useTheme();
+  const { currency } = useCurrency();
   const isIncome = transaction.type === 'income';
-  const amount = formatSignedAmount(transaction.amountCents, transaction.type);
+  const amount = formatSignedAmount(transaction.amountCents, transaction.type, currency.symbol);
   const meta = `${getCategoryLabel(transaction.category)} | ${formatShortDate(transaction.date)}`;
 
   return (

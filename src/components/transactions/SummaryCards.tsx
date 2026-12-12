@@ -1,5 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 
+import { useCurrency } from '../../hooks/useCurrency';
 import { useThemedStyles } from '../../hooks/useTheme';
 import { fontSize, fontWeight, radius, shadows, spacing, textStyles, type ColorPalette } from '../../theme';
 import type { TransactionSummary } from '../../types/transaction';
@@ -11,9 +12,10 @@ type SummaryCardsProps = TransactionSummary;
 /** Balance card plus income and expense totals (dashboard header). */
 export function SummaryCards({ balanceCents, incomeCents, expenseCents }: SummaryCardsProps) {
   const styles = useThemedStyles(createStyles);
-  const balance = formatMoney(balanceCents);
-  const income = formatMoney(incomeCents);
-  const expenses = formatMoney(expenseCents);
+  const { currency } = useCurrency();
+  const balance = formatMoney(balanceCents, currency.symbol);
+  const income = formatMoney(incomeCents, currency.symbol);
+  const expenses = formatMoney(expenseCents, currency.symbol);
 
   return (
     <View style={styles.container}>

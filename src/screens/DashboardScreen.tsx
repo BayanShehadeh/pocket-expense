@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '../components/common/Button';
+import { CurrencySelector } from '../components/common/CurrencySelector';
 import { EmptyState } from '../components/common/EmptyState';
 import { ScreenContainer } from '../components/common/ScreenContainer';
 import { ScreenHeader } from '../components/common/ScreenHeader';
@@ -21,7 +22,16 @@ export function DashboardScreen({ navigation }: MainTabScreenProps<'Dashboard'>)
 
   return (
     <ScreenContainer scrollable>
-      <ScreenHeader title="Dashboard" subtitle="Welcome back" action={<ThemeToggleButton />} />
+      <ScreenHeader
+        title="Dashboard"
+        subtitle="Welcome back"
+        action={
+          <View style={styles.headerActions}>
+            <CurrencySelector />
+            <ThemeToggleButton />
+          </View>
+        }
+      />
 
       <SummaryCards
         balanceCents={balanceCents}
@@ -56,6 +66,10 @@ export function DashboardScreen({ navigation }: MainTabScreenProps<'Dashboard'>)
 
 const createStyles = (colors: ColorPalette) =>
   StyleSheet.create({
+    headerActions: {
+      flexDirection: 'row',
+      gap: spacing.sm,
+    },
     actions: {
       gap: spacing.sm,
       marginTop: spacing.lg,

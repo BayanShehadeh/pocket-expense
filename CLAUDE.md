@@ -15,9 +15,9 @@ Build ONLY the mandatory features:
 - Details: all fields, edit, delete with confirmation.
 - Empty states (first use + "no matches" with reset filters), validation, local persistence.
 
-The only bonus features built are dark mode (see Theme below) and unit tests (see Tests below).
-Do NOT build the other bonus features: monthly statistics, category charts, currency selection,
-CSV export. Do NOT add a toast/snackbar component.
+The only bonus features built are dark mode (see Theme below), currency selection (see Currency
+below) and unit tests (see Tests below). Do NOT build the other bonus features: monthly
+statistics, category charts, CSV export. Do NOT add a toast/snackbar component.
 
 ## Stack
 
@@ -37,17 +37,18 @@ CSV export. Do NOT add a toast/snackbar component.
 src/
   theme/              colors.ts, spacing.ts, typography.ts, radius.ts, shadows.ts, index.ts
   types/              transaction.ts, navigation.ts
-  constants/          categories.ts
+  constants/          categories.ts, currencies.ts
   utils/              money.ts, date.ts, validation.ts, transactions.ts,
                       __tests__/ (one test file per util)
-  services/storage/   transactionStorage.ts, themeStorage.ts
-  context/            TransactionsContext.tsx, ThemeContext.tsx
-  hooks/              useTheme.ts, useTransactions.ts, useTransactionSummary.ts,
+  services/storage/   transactionStorage.ts, themeStorage.ts, currencyStorage.ts
+  context/            TransactionsContext.tsx, ThemeContext.tsx, CurrencyContext.tsx
+  hooks/              useTheme.ts, useCurrency.ts, useTransactions.ts, useTransactionSummary.ts,
                       useTransactionFilters.ts, useTransactionForm.ts, useCategoryOptions.ts
   components/
     common/           Button, TextField, SearchField, SelectField, SegmentedControl, Card,
                       EmptyState, ScreenContainer, ScreenHeader, LoadingView, ConfirmDialog,
-                      DateField (+ DateField.web, dateField.shared), ThemeToggleButton
+                      DateField (+ DateField.web, dateField.shared), ThemeToggleButton,
+                      BottomSheet, OptionRow, CurrencySelector
     transactions/     TransactionListItem, TransactionForm, SummaryCards,
                       CategoryField, CategoryPicker, TypeToggle
   navigation/         RootNavigator.tsx (hydration gate + stack), TabNavigator.tsx,
@@ -166,6 +167,13 @@ RootStack (native-stack)
   `createStyles = (colors: ColorPalette) => StyleSheet.create({...})` is defined at module level.
 - `lightColors` and `darkColors` in `theme/colors.ts` have the same keys (`ColorPalette`).
   The navigation theme, status bar and date picker follow the active scheme.
+
+### Currency
+- One currency for the whole app, selected with `CurrencySelector` on the Dashboard header and saved
+  as a code (key `pocket-expense/currency/v1`). Default: USD.
+- It changes only the displayed symbol. Amounts are never converted and transactions never change.
+- `formatMoney` and `formatSignedAmount` require the symbol: pass `currency.symbol` from `useCurrency()`.
+- Only add currencies with 2 decimals to `constants/currencies.ts` (amounts are stored as cents).
 
 ### Tests
 - Jest with the `jest-expo` preset. Only the pure functions in `src/utils` are tested.

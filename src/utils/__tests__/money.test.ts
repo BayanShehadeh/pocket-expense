@@ -52,14 +52,24 @@ describe('centsToInputString', () => {
 
 describe('money formatting', () => {
   it('formats zero, thousands and negative balances', () => {
-    expect(formatMoney(0)).toBe('$0.00');
-    expect(formatMoney(182000)).toBe('$1,820.00');
-    expect(formatMoney(MAX_AMOUNT_CENTS)).toBe('$999,999,999.99');
-    expect(formatMoney(-500)).toBe('-$5.00');
+    expect(formatMoney(0, '$')).toBe('$0.00');
+    expect(formatMoney(182000, '$')).toBe('$1,820.00');
+    expect(formatMoney(MAX_AMOUNT_CENTS, '$')).toBe('$999,999,999.99');
+    expect(formatMoney(-500, '$')).toBe('-$5.00');
   });
 
   it('adds + for income and - for expenses', () => {
-    expect(formatSignedAmount(200000, 'income')).toBe('+$2,000.00');
-    expect(formatSignedAmount(8000, 'expense')).toBe('-$80.00');
+    expect(formatSignedAmount(200000, 'income', '$')).toBe('+$2,000.00');
+    expect(formatSignedAmount(8000, 'expense', '$')).toBe('-$80.00');
+  });
+
+  it('changes only the symbol for another currency, not the amount', () => {
+    expect(formatMoney(182000, '€')).toBe('€1,820.00');
+    expect(formatSignedAmount(8000, 'expense', '₺')).toBe('-₺80.00');
+  });
+
+  it('puts a non-breaking space after a letter symbol', () => {
+    expect(formatMoney(-500, 'SAR')).toBe('-SAR\u00A05.00');
+    expect(formatSignedAmount(200000, 'income', 'SYP')).toBe('+SYP\u00A02,000.00');
   });
 });

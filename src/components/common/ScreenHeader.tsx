@@ -7,7 +7,7 @@ import { spacing, textStyles, type ColorPalette } from '../../theme';
 interface ScreenHeaderProps {
   title: string;
   subtitle?: string;
-  /** Optional button shown on the right of the title (e.g. the theme toggle). */
+  /** Optional buttons shown on the right of the title (e.g. currency and theme). */
   action?: ReactNode;
 }
 

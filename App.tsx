@@ -1,6 +1,7 @@
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { CurrencyProvider } from './src/context/CurrencyContext';
 import { ThemeProvider } from './src/context/ThemeContext';
 import { TransactionsProvider } from './src/context/TransactionsContext';
 import { useTheme } from './src/hooks/useTheme';
@@ -10,10 +11,12 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <ThemeProvider>
-        <TransactionsProvider>
-          <ThemedStatusBar />
-          <RootNavigator />
-        </TransactionsProvider>
+        <CurrencyProvider>
+          <TransactionsProvider>
+            <ThemedStatusBar />
+            <RootNavigator />
+          </TransactionsProvider>
+        </CurrencyProvider>
       </ThemeProvider>
     </SafeAreaProvider>
   );
