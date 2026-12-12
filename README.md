@@ -22,6 +22,8 @@ authentication and no external APIs. All data is stored on the device.
   button on the Dashboard switches the theme, and the choice is remembered after restart.
 - **Monthly statistics (bonus):** a Statistics tab with the income, expenses and net result of one
   month, and arrows to move between months.
+- **Category chart (bonus):** a bar chart on the Statistics tab that shows how the expenses of the
+  month are split between categories.
 - **Currency selection (bonus):** a button on the Dashboard changes the currency shown in the whole
   app (USD, SYP, TRY, EUR, SAR), and the choice is remembered. Amounts are not converted.
 - **Unit tests (bonus):** automated tests for the money, date, validation and transaction logic.
@@ -204,6 +206,9 @@ Screens only compose components and hooks. Business logic lives in `utils/` and 
 - **One currency for the whole app, without conversion.** The app is offline and has no exchange
   rates, so the selected currency only changes the symbol. It is saved separately and the
   transactions stay untouched. All listed currencies have 2 decimals, like the stored cents.
+- **Bar chart without a chart library.** The category chart needs only a label and a bar per
+  category, so it is built with plain `View` components. Bars are also easier to compare than pie
+  slices when there are many categories.
 - **Unit tests on pure functions.** A mistake in the calculations or validation would show a wrong
   balance, so this logic is kept in pure functions without UI, which makes it fast and simple to test.
 - **AsyncStorage instead of MMKV or SQLite.** It works in Expo Go without a development build and

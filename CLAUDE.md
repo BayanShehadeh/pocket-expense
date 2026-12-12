@@ -16,8 +16,8 @@ Build ONLY the mandatory features:
 - Empty states (first use + "no matches" with reset filters), validation, local persistence.
 
 The only bonus features built are dark mode (see Theme below), currency selection (see Currency
-below), monthly statistics (see Statistics below) and unit tests (see Tests below).
-Do NOT build the other bonus features: category charts, CSV export. Do NOT add a toast/snackbar component.
+below), monthly statistics and category chart (see Statistics below) and unit tests (see Tests
+below). Do NOT build the remaining bonus feature: CSV export. Do NOT add a toast/snackbar component.
 
 ## Stack
 
@@ -51,7 +51,7 @@ src/
                       DateField (+ DateField.web, dateField.shared), ThemeToggleButton,
                       BottomSheet, OptionRow, CurrencySelector, MonthSwitcher
     transactions/     TransactionListItem, TransactionForm, SummaryCards, IncomeExpenseCards,
-                      CategoryField, CategoryPicker, TypeToggle
+                      CategoryField, CategoryPicker, CategoryChart, TypeToggle
   navigation/         RootNavigator.tsx (hydration gate + stack), TabNavigator.tsx,
                       navigationTheme.ts
   screens/            DashboardScreen, HistoryScreen, StatisticsScreen,
@@ -174,6 +174,8 @@ RootStack (native-stack)
 - Months are `'YYYY-MM'` keys (first 7 characters of `date`); helpers live in `utils/date.ts`.
 - `useMonthlyStatistics` holds the selected month and reuses `calculateSummary` on the
   transactions of that month (`filterByMonth`). Nothing is stored.
+- `CategoryChart` shows the expenses of the month by category (`calculateCategoryTotals`, highest
+  first) as bars made of plain `View`s. No chart library.
 - Starts at the current month. "Next" is disabled there, because future dates are not allowed.
 
 ### Currency
