@@ -1,5 +1,6 @@
 // Pure functions over transaction lists. They never mutate their input.
 import type {
+  CategoryTotal,
   Transaction,
   TransactionFilters,
   TransactionSummary,
@@ -20,6 +21,26 @@ export function calculateSummary(transactions: readonly Transaction[]): Transact
     }
   }
   return { incomeCents, expenseCents, balanceCents: incomeCents - expenseCents };
+}
+
+/** Expenses grouped by category, highest amount first. Income is ignored. */
+export function calculateCategoryTotals(transactions: readonly Transaction[]): CategoryTotal[] {
+  const amounts = new Map<string, number>();
+  let totalCents = 0;
+  for (const { type, category, amountCents } of transactions) {
+    if (type === 'expense') {
+      amounts.set(category, (amounts.get(category) ?? 0) + amountCents);
+      totalCents += amountCents;
+    }
+  }
+  return [...amounts]
+    .map(([category, amountCents]) => ({ category, amountCents, share: amountCents / totalCents }))
+    .sort((a, b) => b.amountCents - a.amountCents);
+}
+
+/** 0.545 -> "55%". A tiny share shows "<1%" instead of a misleading "0%". */
+export function formatShare(share: number): string {
+  return share > 0 && share < 0.01 ? '<1%' : `${Math.round(share * 100)}%`;
 }
 
 /** Transactions of one month ('YYYY-MM'). */

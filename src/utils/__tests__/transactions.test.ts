@@ -1,8 +1,10 @@
 import type { Transaction } from '../../types/transaction';
 import {
+  calculateCategoryTotals,
   calculateSummary,
   filterByMonth,
   filterTransactions,
+  formatShare,
   getRecentTransactions,
   hasActiveFilters,
   sortNewestFirst,
@@ -88,6 +90,41 @@ describe('calculateSummary (acceptance scenarios 1-6)', () => {
 
   it('gives a negative balance when expenses are higher than income', () => {
     expect(calculateSummary([groceries]).balanceCents).toBe(-8000);
+  });
+});
+
+describe('calculateCategoryTotals', () => {
+  it('adds up expenses of the same category, highest first, and ignores income', () => {
+    const restaurant = createTransaction({ id: 'restaurant', amountCents: 2000 });
+    expect(calculateCategoryTotals([salary, transport, internet, groceries, restaurant])).toEqual([
+      { category: 'food', amountCents: 10000, share: 0.5 },
+      { category: 'bills', amountCents: 7500, share: 0.375 },
+      { category: 'transport', amountCents: 2500, share: 0.125 },
+    ]);
+  });
+
+  it('keeps custom categories separate', () => {
+    const rent = createTransaction({ id: 'rent', amountCents: 8000, category: 'custom:Rent' });
+    expect(calculateCategoryTotals([groceries, rent]).map(({ category }) => category)).toEqual([
+      'food',
+      'custom:Rent',
+    ]);
+  });
+
+  it('returns nothing when there are no expenses', () => {
+    expect(calculateCategoryTotals([])).toEqual([]);
+    expect(calculateCategoryTotals([salary])).toEqual([]);
+  });
+});
+
+describe('formatShare', () => {
+  it.each([
+    [1, '100%'],
+    [9000 / 16500, '55%'],
+    [0.01, '1%'],
+    [0.004, '<1%'],
+  ])('formats %d as %s', (share, expected) => {
+    expect(formatShare(share)).toBe(expected);
   });
 });
 

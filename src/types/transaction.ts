@@ -44,6 +44,15 @@ export interface TransactionFilters {
   type: TransactionTypeFilter;
 }
 
+/** Expenses of one category, derived from transactions. Never stored. */
+export interface CategoryTotal {
+  /** Category id, see constants/categories.ts. */
+  category: string;
+  amountCents: number;
+  /** Part of all expenses, from 0 to 1. */
+  share: number;
+}
+
 /** Totals in cents, derived from transactions. Never stored. */
 export interface TransactionSummary {
   incomeCents: number;
