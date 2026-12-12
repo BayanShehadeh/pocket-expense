@@ -7,6 +7,7 @@ import { ConfirmDialog } from '../components/common/ConfirmDialog';
 import { EmptyState } from '../components/common/EmptyState';
 import { ScreenContainer, STACK_SCREEN_EDGES } from '../components/common/ScreenContainer';
 import { getCategoryLabel } from '../constants/categories';
+import { useCurrency } from '../hooks/useCurrency';
 import { useTransaction, useTransactions } from '../hooks/useTransactions';
 import { useTheme, useThemedStyles } from '../hooks/useTheme';
 import { spacing, textStyles, type ColorPalette } from '../theme';
@@ -26,6 +27,7 @@ export function TransactionDetailsScreen({
 }: RootStackScreenProps<'TransactionDetails'>) {
   const styles = useThemedStyles(createStyles);
   const { colors } = useTheme();
+  const { currency } = useCurrency();
   const { transactionId } = route.params;
   const transaction = useTransaction(transactionId);
   const { deleteTransaction } = useTransactions();
@@ -65,7 +67,7 @@ export function TransactionDetailsScreen({
       <Card>
         <Text style={styles.title}>{transaction.title}</Text>
         <Text style={[styles.amount, { color: amountColor }]}>
-          {formatSignedAmount(transaction.amountCents, transaction.type)}
+          {formatSignedAmount(transaction.amountCents, transaction.type, currency.symbol)}
         </Text>
       </Card>
 

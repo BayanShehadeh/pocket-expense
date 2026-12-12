@@ -9,6 +9,7 @@ import {
   type TextInputInstance,
 } from 'react-native';
 
+import { useCurrency } from '../../hooks/useCurrency';
 import { useTransactionForm } from '../../hooks/useTransactionForm';
 import { useThemedStyles } from '../../hooks/useTheme';
 import { spacing, textStyles, type ColorPalette } from '../../theme';
@@ -32,6 +33,7 @@ interface TransactionFormProps {
 /** Shared add / edit form. Must be rendered under a navigation header. */
 export function TransactionForm({ initialTransaction, submitLabel, onSubmit }: TransactionFormProps) {
   const styles = useThemedStyles(createStyles);
+  const { currency } = useCurrency();
   const { values, errors, formError, setField, submit } = useTransactionForm(initialTransaction);
   const amountRef = useRef<TextInputInstance>(null);
   // Expo apps are edge-to-edge, so the window does not resize for the keyboard:
@@ -75,7 +77,7 @@ export function TransactionForm({ initialTransaction, submitLabel, onSubmit }: T
 
         <TextField
           ref={amountRef}
-          label="Amount ($)"
+          label={`Amount (${currency.symbol})`}
           value={values.amount}
           onChangeText={(text) => setField('amount', text)}
           error={errors.amount}

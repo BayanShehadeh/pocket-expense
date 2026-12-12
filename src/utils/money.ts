@@ -60,21 +60,24 @@ export function centsToInputString(cents: number): string {
   return `${whole}.${String(fraction).padStart(2, '0')}`;
 }
 
-function formatAbsolute(cents: number): string {
+function formatAbsolute(cents: number, symbol: string): string {
   const absolute = Math.abs(Math.round(cents));
   const whole = Math.trunc(absolute / 100);
   const fraction = absolute % 100;
   const wholeWithSeparators = String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  return `$${wholeWithSeparators}.${String(fraction).padStart(2, '0')}`;
+  // Letter symbols need a space: "$80.00" but "SAR 80.00" (non-breaking, so it never wraps).
+  const prefix = /[A-Za-z]$/.test(symbol) ? `${symbol}\u00A0` : symbol;
+  return `${prefix}${wholeWithSeparators}.${String(fraction).padStart(2, '0')}`;
 }
 
-/** Formats cents as currency, e.g. 182000 -> "$1,820.00", -500 -> "-$5.00". */
-export function formatMoney(cents: number): string {
-  return cents < 0 ? `-${formatAbsolute(cents)}` : formatAbsolute(cents);
+/** Formats cents with a currency symbol, e.g. 182000 -> "$1,820.00", -500 -> "-$5.00". */
+export function formatMoney(cents: number, symbol: string): string {
+  const absolute = formatAbsolute(cents, symbol);
+  return cents < 0 ? `-${absolute}` : absolute;
 }
 
 /** Formats a transaction amount with its sign, e.g. "+$2,000.00" or "-$80.00". */
-export function formatSignedAmount(cents: number, type: TransactionType): string {
+export function formatSignedAmount(cents: number, type: TransactionType, symbol: string): string {
   const sign = type === 'income' ? '+' : '-';
-  return `${sign}${formatAbsolute(cents)}`;
+  return `${sign}${formatAbsolute(cents, symbol)}`;
 }
