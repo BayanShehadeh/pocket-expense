@@ -16,8 +16,8 @@ Build ONLY the mandatory features:
 - Empty states (first use + "no matches" with reset filters), validation, local persistence.
 
 The only bonus features built are dark mode (see Theme below), currency selection (see Currency
-below), monthly statistics and category chart (see Statistics below) and unit tests (see Tests
-below). Do NOT build the remaining bonus feature: CSV export. Do NOT add a toast/snackbar component.
+below), monthly statistics and category chart (see Statistics below), CSV export (see CSV export
+below) and unit tests (see Tests below). Do NOT build CSV import. Do NOT add a toast/snackbar component.
 
 ## Stack
 
@@ -28,6 +28,7 @@ below). Do NOT build the remaining bonus feature: CSV export. Do NOT add a toast
   `DateField.web.tsx` uses the browser `<input type="date">` instead.
 - Header height for keyboard offset: `useHeaderHeight()` from `@react-navigation/elements`.
 - Ids: `expo-crypto` `randomUUID()`.
+- CSV export: `expo-file-system` + `expo-sharing` (iOS/Android only).
 - State: React Context + `useReducer` (no external state library).
 - Install packages with `npx expo install <package>`, never `npm install <package>`.
 
@@ -38,18 +39,19 @@ src/
   theme/              colors.ts, spacing.ts, typography.ts, radius.ts, shadows.ts, index.ts
   types/              transaction.ts, navigation.ts
   constants/          categories.ts, currencies.ts
-  utils/              money.ts, date.ts, validation.ts, transactions.ts,
+  utils/              money.ts, date.ts, validation.ts, transactions.ts, csv.ts,
                       __tests__/ (one test file per util)
   services/storage/   transactionStorage.ts, themeStorage.ts, currencyStorage.ts
+  services/export/      shareCsv.ts (+ shareCsv.web.ts)
   context/            TransactionsContext.tsx, ThemeContext.tsx, CurrencyContext.tsx
   hooks/              useTheme.ts, useCurrency.ts, useTransactions.ts, useTransactionSummary.ts,
                       useTransactionFilters.ts, useTransactionForm.ts, useCategoryOptions.ts,
-                      useMonthlyStatistics.ts
+                      useMonthlyStatistics.ts, useCsvExport.ts
   components/
     common/           Button, TextField, SearchField, SelectField, SegmentedControl, Card,
                       EmptyState, ScreenContainer, ScreenHeader, LoadingView, ConfirmDialog,
                       DateField (+ DateField.web, dateField.shared), ThemeToggleButton,
-                      BottomSheet, OptionRow, CurrencySelector, MonthSwitcher
+                      BottomSheet, OptionRow, CurrencySelector, MonthSwitcher, IconButton
     transactions/     TransactionListItem, TransactionForm, SummaryCards, IncomeExpenseCards,
                       CategoryField, CategoryPicker, CategoryChart, TypeToggle
   navigation/         RootNavigator.tsx (hydration gate + stack), TabNavigator.tsx,
@@ -184,6 +186,15 @@ RootStack (native-stack)
 - It changes only the displayed symbol. Amounts are never converted and transactions never change.
 - `formatMoney` and `formatSignedAmount` require the symbol: pass `currency.symbol` from `useCurrency()`.
 - Only add currencies with 2 decimals to `constants/currencies.ts` (amounts are stored as cents).
+
+### CSV export
+- `buildCsv` in `utils/csv.ts` is pure. Columns: Date, Title, Type, Category, Amount, Currency,
+  Description. Newest first; amounts are positive and the Type column gives the direction.
+- It exports ALL transactions, never only the filtered ones. The History button is hidden when there
+  are none.
+- Keep the UTF-8 BOM (Arabic in Excel), the quoting and the `'` prefix against spreadsheet formulas.
+- `shareCsv.ts` opens the share sheet; `shareCsv.web.ts` downloads the file. Failures show an inline
+  error on History.
 
 ### Tests
 - Jest with the `jest-expo` preset. Only the pure functions in `src/utils` are tested.

@@ -26,7 +26,9 @@ authentication and no external APIs. All data is stored on the device.
   month are split between categories.
 - **Currency selection (bonus):** a button on the Dashboard changes the currency shown in the whole
   app (USD, SYP, TRY, EUR, SAR), and the choice is remembered. Amounts are not converted.
-- **Unit tests (bonus):** automated tests for the money, date, validation and transaction logic.
+- **CSV export (bonus):** a button on the History screen exports all transactions to a CSV file that
+  opens in Excel or Google Sheets. Phones open the share sheet; browsers download the file.
+- **Unit tests (bonus):** automated tests for the money, date, validation, transaction and CSV logic.
 
 ## Screenshots
 
@@ -99,7 +101,7 @@ npm test           # unit tests
 ```
 
 The unit tests are in `src/utils/__tests__/`. They cover amount parsing and formatting, dates, form
-validation, totals, sorting and the search + type filter, including the calculations from
+validation, totals, sorting, the search + type filter and the CSV file, including the calculations from
 acceptance scenarios 1–7 and the invalid input from scenario 9. They do not cover the screens or
 storage, which were tested manually.
 
@@ -151,6 +153,7 @@ iPhone camera.
 | `@react-native-async-storage/async-storage` | Local storage so transactions survive app restarts |
 | `@react-native-community/datetimepicker` | Native date picker on Android and iOS |
 | `expo-crypto` | `randomUUID()` for transaction ids |
+| `expo-file-system`, `expo-sharing` | Write the exported CSV file and open the phone's share sheet |
 | `@expo/vector-icons`, `expo-font` | Icons (tab bar, search, calendar, list items); `expo-font` loads the icon font in native builds |
 | `react-dom`, `react-native-web`, `@expo/metro-runtime` | Run the same app in a web browser |
 | `jest`, `jest-expo`, `@types/jest` | Unit tests (development only, not part of the app) |
@@ -164,11 +167,12 @@ src/
   theme/          colors, spacing, typography, radius, shadows (design tokens)
   types/          Transaction model and navigation param types
   constants/      income and expense categories
-  utils/          pure functions: money, dates, validation, totals/sort/filter
-  services/       AsyncStorage read/write (transactions, theme and currency preferences)
+  utils/          pure functions: money, dates, validation, totals/sort/filter, CSV
+  services/       AsyncStorage read/write (transactions, theme and currency preferences),
+                  CSV file sharing / download
   context/        TransactionsContext (state + actions + persistence), ThemeContext (light / dark),
                   CurrencyContext (selected currency)
-  hooks/          useTheme, useCurrency, useMonthlyStatistics, useTransactions, useTransactionSummary, useTransactionFilters, useTransactionForm
+  hooks/          useTheme, useCurrency, useMonthlyStatistics, useTransactions, useTransactionSummary, useTransactionFilters, useTransactionForm, useCsvExport
   components/     common/ (reusable UI) and transactions/ (transaction-specific UI)
   navigation/     root stack, tabs, navigation theme
   screens/        Dashboard, History, Statistics, TransactionForm, TransactionDetails
@@ -218,6 +222,9 @@ Screens only compose components and hooks. Business logic lives in `utils/` and 
 - **Bar chart without a chart library.** The category chart needs only a label and a bar per
   category, so it is built with plain `View` components. Bars are also easier to compare than pie
   slices when there are many categories.
+- **CSV export of all transactions.** The export ignores the active search and filter, so the file is
+  always complete. It starts with a UTF-8 mark so Excel shows Arabic text correctly, and text that
+  starts with `=`, `+`, `-` or `@` gets a leading `'` so a spreadsheet does not run it as a formula.
 - **Unit tests on pure functions.** A mistake in the calculations or validation would show a wrong
   balance, so this logic is kept in pure functions without UI, which makes it fast and simple to test.
 - **AsyncStorage instead of MMKV or SQLite.** It works in Expo Go without a development build and
@@ -229,7 +236,8 @@ Screens only compose components and hooks. Business logic lives in `utils/` and 
   All transactions share one currency, and currencies without 2 decimals (e.g. KWD, JPY) are not
   offered.
 - **No backup or sync:** data lives only on the device. Uninstalling the app or clearing its
-  storage deletes all transactions.
+  storage deletes all transactions. They can be exported as CSV, but a CSV file cannot be imported
+  back into the app.
 - **Unreadable stored data:** if the saved data is corrupted, the app starts with an empty list
   and logs the error instead of crashing. The corrupted data is not recovered.
 - **Silent save errors:** if writing to storage fails, the error is logged but the user is not
