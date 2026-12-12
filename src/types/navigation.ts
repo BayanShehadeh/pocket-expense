@@ -5,6 +5,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 export type MainTabParamList = {
   Dashboard: undefined;
   History: undefined;
+  Statistics: undefined;
 };
 
 // Pass ids only, never whole transaction objects.

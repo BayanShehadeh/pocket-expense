@@ -5,6 +5,7 @@ import type { ComponentProps } from 'react';
 import { DashboardScreen } from '../screens/DashboardScreen';
 import { useTheme } from '../hooks/useTheme';
 import { HistoryScreen } from '../screens/HistoryScreen';
+import { StatisticsScreen } from '../screens/StatisticsScreen';
 import type { MainTabParamList } from '../types/navigation';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
@@ -12,6 +13,7 @@ type IconName = ComponentProps<typeof Ionicons>['name'];
 const TAB_ICONS: Record<keyof MainTabParamList, { active: IconName; inactive: IconName }> = {
   Dashboard: { active: 'home', inactive: 'home-outline' },
   History: { active: 'list', inactive: 'list-outline' },
+  Statistics: { active: 'stats-chart', inactive: 'stats-chart-outline' },
 };
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
@@ -35,6 +37,7 @@ export function TabNavigator() {
     >
       <Tab.Screen name="Dashboard" component={DashboardScreen} />
       <Tab.Screen name="History" component={HistoryScreen} />
+      <Tab.Screen name="Statistics" component={StatisticsScreen} />
     </Tab.Navigator>
   );
 }
