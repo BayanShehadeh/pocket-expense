@@ -3,6 +3,21 @@
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
+const MONTH_NAMES = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+
 const DATE_KEY_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 /** Converts a Date into a local 'YYYY-MM-DD' key. */
@@ -48,4 +63,24 @@ export function formatShortDate(key: string): string {
 export function formatLongDate(key: string): string {
   const [year, month, day] = key.split('-').map(Number);
   return `${MONTHS[month - 1]} ${day}, ${year}`;
+}
+
+// Months are 'YYYY-MM' keys: the first 7 characters of a date key.
+
+/** '2026-12-03' -> '2026-12' */
+export function toMonthKey(dateKey: string): string {
+  return dateKey.slice(0, 7);
+}
+
+/** Moves a month key forward or back, e.g. ('2026-01', -1) -> '2025-12'. */
+export function shiftMonthKey(monthKey: string, offset: number): string {
+  const [year, month] = monthKey.split('-').map(Number);
+  // Date handles the change of year when the month goes below 0 or above 11.
+  return toMonthKey(toDateKey(new Date(year, month - 1 + offset, 1)));
+}
+
+/** 'December 2026' — used in statistics. */
+export function formatMonth(monthKey: string): string {
+  const [year, month] = monthKey.split('-').map(Number);
+  return `${MONTH_NAMES[month - 1]} ${year}`;
 }

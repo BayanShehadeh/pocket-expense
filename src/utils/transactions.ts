@@ -4,6 +4,7 @@ import type {
   TransactionFilters,
   TransactionSummary,
 } from '../types/transaction';
+import { toMonthKey } from './date';
 
 export const RECENT_TRANSACTIONS_LIMIT = 5;
 
@@ -19,6 +20,14 @@ export function calculateSummary(transactions: readonly Transaction[]): Transact
     }
   }
   return { incomeCents, expenseCents, balanceCents: incomeCents - expenseCents };
+}
+
+/** Transactions of one month ('YYYY-MM'). */
+export function filterByMonth(
+  transactions: readonly Transaction[],
+  monthKey: string,
+): Transaction[] {
+  return transactions.filter((transaction) => toMonthKey(transaction.date) === monthKey);
 }
 
 /** Newest date first; same date -> most recently created first. */

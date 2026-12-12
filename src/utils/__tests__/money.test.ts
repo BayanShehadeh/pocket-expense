@@ -1,5 +1,6 @@
 import {
   centsToInputString,
+  formatDifference,
   formatMoney,
   formatSignedAmount,
   MAX_AMOUNT_CENTS,
@@ -61,6 +62,12 @@ describe('money formatting', () => {
   it('adds + for income and - for expenses', () => {
     expect(formatSignedAmount(200000, 'income', '$')).toBe('+$2,000.00');
     expect(formatSignedAmount(8000, 'expense', '$')).toBe('-$80.00');
+  });
+
+  it('shows the sign of a difference, and no sign for zero', () => {
+    expect(formatDifference(183500, '$')).toBe('+$1,835.00');
+    expect(formatDifference(-5000, '$')).toBe('-$50.00');
+    expect(formatDifference(0, '$')).toBe('$0.00');
   });
 
   it('changes only the symbol for another currency, not the amount', () => {
