@@ -2,10 +2,10 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { useCurrency } from '../../hooks/useCurrency';
 import { useThemedStyles } from '../../hooks/useTheme';
-import { fontSize, fontWeight, radius, shadows, spacing, textStyles, type ColorPalette } from '../../theme';
+import { radius, shadows, spacing, textStyles, type ColorPalette } from '../../theme';
 import type { TransactionSummary } from '../../types/transaction';
 import { formatMoney } from '../../utils/money';
-import { Card } from '../common/Card';
+import { IncomeExpenseCards } from './IncomeExpenseCards';
 
 type SummaryCardsProps = TransactionSummary;
 
@@ -14,8 +14,6 @@ export function SummaryCards({ balanceCents, incomeCents, expenseCents }: Summar
   const styles = useThemedStyles(createStyles);
   const { currency } = useCurrency();
   const balance = formatMoney(balanceCents, currency.symbol);
-  const income = formatMoney(incomeCents, currency.symbol);
-  const expenses = formatMoney(expenseCents, currency.symbol);
 
   return (
     <View style={styles.container}>
@@ -26,24 +24,7 @@ export function SummaryCards({ balanceCents, incomeCents, expenseCents }: Summar
         </Text>
       </View>
 
-      <View style={styles.row}>
-        <Card style={styles.totalCard}>
-          <View accessible accessibilityLabel={`Income ${income}`}>
-            <Text style={styles.totalLabel}>Income</Text>
-            <Text style={[styles.totalAmount, styles.income]} numberOfLines={1} adjustsFontSizeToFit>
-              {income}
-            </Text>
-          </View>
-        </Card>
-        <Card style={styles.totalCard}>
-          <View accessible accessibilityLabel={`Expenses ${expenses}`}>
-            <Text style={styles.totalLabel}>Expenses</Text>
-            <Text style={[styles.totalAmount, styles.expense]} numberOfLines={1} adjustsFontSizeToFit>
-              {expenses}
-            </Text>
-          </View>
-        </Card>
-      </View>
+      <IncomeExpenseCards incomeCents={incomeCents} expenseCents={expenseCents} />
     </View>
   );
 }
@@ -68,27 +49,5 @@ const createStyles = (colors: ColorPalette) =>
     balanceAmount: {
       ...textStyles.amountLarge,
       color: colors.onPrimary,
-    },
-    row: {
-      flexDirection: 'row',
-      gap: spacing.md,
-    },
-    totalCard: {
-      flex: 1,
-    },
-    totalLabel: {
-      ...textStyles.body,
-      color: colors.textSecondary,
-      marginBottom: spacing.xs,
-    },
-    totalAmount: {
-      fontSize: fontSize.xl,
-      fontWeight: fontWeight.bold,
-    },
-    income: {
-      color: colors.income,
-    },
-    expense: {
-      color: colors.expense,
     },
   });

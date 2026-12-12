@@ -1,10 +1,13 @@
 import {
   formatLongDate,
+  formatMonth,
   formatShortDate,
   isFutureDateKey,
   isValidDateKey,
   parseDateKey,
+  shiftMonthKey,
   toDateKey,
+  toMonthKey,
 } from '../date';
 
 describe('date keys', () => {
@@ -41,6 +44,25 @@ describe('isFutureDateKey', () => {
 
   it('detects future dates, including the next year', () => {
     expect(isFutureDateKey('2027-01-01', today)).toBe(true);
+  });
+});
+
+describe('month keys', () => {
+  it('takes the month from a date', () => {
+    expect(toMonthKey('2026-12-03')).toBe('2026-12');
+  });
+
+  it.each([
+    ['2026-12', -1, '2026-11'],
+    ['2026-01', -1, '2025-12'],
+    ['2026-12', 1, '2027-01'],
+  ])('moves %s by %d to %s', (month, offset, expected) => {
+    expect(shiftMonthKey(month, offset)).toBe(expected);
+  });
+
+  it('formats the month name and year', () => {
+    expect(formatMonth('2026-01')).toBe('January 2026');
+    expect(formatMonth('2026-12')).toBe('December 2026');
   });
 });
 

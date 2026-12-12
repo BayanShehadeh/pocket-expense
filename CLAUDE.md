@@ -16,8 +16,8 @@ Build ONLY the mandatory features:
 - Empty states (first use + "no matches" with reset filters), validation, local persistence.
 
 The only bonus features built are dark mode (see Theme below), currency selection (see Currency
-below) and unit tests (see Tests below). Do NOT build the other bonus features: monthly
-statistics, category charts, CSV export. Do NOT add a toast/snackbar component.
+below), monthly statistics and category chart (see Statistics below) and unit tests (see Tests
+below). Do NOT build the remaining bonus feature: CSV export. Do NOT add a toast/snackbar component.
 
 ## Stack
 
@@ -43,17 +43,18 @@ src/
   services/storage/   transactionStorage.ts, themeStorage.ts, currencyStorage.ts
   context/            TransactionsContext.tsx, ThemeContext.tsx, CurrencyContext.tsx
   hooks/              useTheme.ts, useCurrency.ts, useTransactions.ts, useTransactionSummary.ts,
-                      useTransactionFilters.ts, useTransactionForm.ts, useCategoryOptions.ts
+                      useTransactionFilters.ts, useTransactionForm.ts, useCategoryOptions.ts,
+                      useMonthlyStatistics.ts
   components/
     common/           Button, TextField, SearchField, SelectField, SegmentedControl, Card,
                       EmptyState, ScreenContainer, ScreenHeader, LoadingView, ConfirmDialog,
                       DateField (+ DateField.web, dateField.shared), ThemeToggleButton,
-                      BottomSheet, OptionRow, CurrencySelector
-    transactions/     TransactionListItem, TransactionForm, SummaryCards,
-                      CategoryField, CategoryPicker, TypeToggle
+                      BottomSheet, OptionRow, CurrencySelector, MonthSwitcher
+    transactions/     TransactionListItem, TransactionForm, SummaryCards, IncomeExpenseCards,
+                      CategoryField, CategoryPicker, CategoryChart, TypeToggle
   navigation/         RootNavigator.tsx (hydration gate + stack), TabNavigator.tsx,
                       navigationTheme.ts
-  screens/            DashboardScreen, HistoryScreen,
+  screens/            DashboardScreen, HistoryScreen, StatisticsScreen,
                       TransactionFormScreen, TransactionDetailsScreen
 App.tsx               Providers + NavigationContainer only
 ```
@@ -128,7 +129,8 @@ interface Transaction {
 RootStack (native-stack)
 ├─ MainTabs (headerShown: false)
 │   ├─ Dashboard
-│   └─ History
+│   ├─ History
+│   └─ Statistics
 ├─ TransactionForm     { transactionId?: string }   // add or edit
 └─ TransactionDetails  { transactionId: string }
 ```
@@ -167,6 +169,14 @@ RootStack (native-stack)
   `createStyles = (colors: ColorPalette) => StyleSheet.create({...})` is defined at module level.
 - `lightColors` and `darkColors` in `theme/colors.ts` have the same keys (`ColorPalette`).
   The navigation theme, status bar and date picker follow the active scheme.
+
+### Statistics
+- Months are `'YYYY-MM'` keys (first 7 characters of `date`); helpers live in `utils/date.ts`.
+- `useMonthlyStatistics` holds the selected month and reuses `calculateSummary` on the
+  transactions of that month (`filterByMonth`). Nothing is stored.
+- `CategoryChart` shows the expenses of the month by category (`calculateCategoryTotals`, highest
+  first) as bars made of plain `View`s. No chart library.
+- Starts at the current month. "Next" is disabled there, because future dates are not allowed.
 
 ### Currency
 - One currency for the whole app, selected with `CurrencySelector` on the Dashboard header and saved

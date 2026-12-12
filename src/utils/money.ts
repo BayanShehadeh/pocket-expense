@@ -81,3 +81,8 @@ export function formatSignedAmount(cents: number, type: TransactionType, symbol:
   const sign = type === 'income' ? '+' : '-';
   return `${sign}${formatAbsolute(cents, symbol)}`;
 }
+
+/** Formats a difference with its sign, e.g. "+$1,835.00", "-$50.00" or "$0.00". */
+export function formatDifference(cents: number, symbol: string): string {
+  return cents > 0 ? `+${formatMoney(cents, symbol)}` : formatMoney(cents, symbol);
+}
