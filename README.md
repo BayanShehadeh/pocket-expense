@@ -40,10 +40,10 @@ Taken on Android while following the acceptance scenarios from the assignment, i
 | <img src="docs/screenshots/07-after-delete.png" width="230" alt="Expenses $165, balance $1,835"> | <img src="docs/screenshots/08-validation.png" width="230" alt="Title is required error"> | <img src="docs/screenshots/09-date-picker.png" width="230" alt="Date picker with future dates disabled"> |
 | Expenses $165, balance $1,835. | Errors under the field and under the save button. | Future dates are disabled. |
 
-| History | 7. Search by title |
-| --- | --- |
-| <img src="docs/screenshots/10-history.png" width="230" alt="History screen with all transactions"> | <img src="docs/screenshots/11-history-search.png" width="230" alt="Search results"> |
-| All transactions, newest first, with search and type filter. | Search results update while typing. |
+| History | 7. Search "Groceries" + Expense | Transaction details |
+| --- | --- | --- |
+| <img src="docs/screenshots/10-history.png" width="230" alt="History screen with all transactions"> | <img src="docs/screenshots/11-history-search.png" width="230" alt="Search for Groceries with the Expense filter, only Groceries is listed"> | <img src="docs/screenshots/12-details.png" width="230" alt="Details of the Groceries transaction"> |
+| All transactions, newest first, with search and type filter. | Only Groceries appears. | All saved fields, with edit and delete. |
 
 ## Getting Started
 
