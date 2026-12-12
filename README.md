@@ -20,6 +20,8 @@ authentication and no external APIs. All data is stored on the device.
 - **Local persistence:** transactions remain after closing and reopening the app.
 - **Dark mode (bonus):** follows the phone's light / dark setting on first launch; a sun / moon
   button on the Dashboard switches the theme, and the choice is remembered after restart.
+- **Currency selection (bonus):** a button on the Dashboard changes the currency shown in the whole
+  app (USD, EUR, GBP, TRY, SAR, AED), and the choice is remembered. Amounts are not converted.
 - **Unit tests (bonus):** automated tests for the money, date, validation and transaction logic.
 
 ## Screenshots
@@ -150,9 +152,10 @@ src/
   types/          Transaction model and navigation param types
   constants/      income and expense categories
   utils/          pure functions: money, dates, validation, totals/sort/filter
-  services/       AsyncStorage read/write (transactions, theme preference)
-  context/        TransactionsContext (state + actions + persistence), ThemeContext (light / dark)
-  hooks/          useTheme, useTransactions, useTransactionSummary, useTransactionFilters, useTransactionForm
+  services/       AsyncStorage read/write (transactions, theme and currency preferences)
+  context/        TransactionsContext (state + actions + persistence), ThemeContext (light / dark),
+                  CurrencyContext (selected currency)
+  hooks/          useTheme, useCurrency, useTransactions, useTransactionSummary, useTransactionFilters, useTransactionForm
   components/     common/ (reusable UI) and transactions/ (transaction-specific UI)
   navigation/     root stack, tabs, navigation theme
   screens/        Dashboard, History, TransactionForm, TransactionDetails
@@ -196,6 +199,9 @@ Screens only compose components and hooks. Business logic lives in `utils/` and 
   A `ThemeProvider` picks the palette (saved choice first, otherwise the system setting) and
   components build their styles from it with `useThemedStyles`, so every screen, the navigation
   bar, the status bar and the date picker switch together without restarting the app.
+- **One currency for the whole app, without conversion.** The app is offline and has no exchange
+  rates, so the selected currency only changes the symbol. It is saved separately and the
+  transactions stay untouched. All listed currencies have 2 decimals, like the stored cents.
 - **Unit tests on pure functions.** A mistake in the calculations or validation would show a wrong
   balance, so this logic is kept in pure functions without UI, which makes it fast and simple to test.
 - **AsyncStorage instead of MMKV or SQLite.** It works in Expo Go without a development build and
@@ -203,7 +209,9 @@ Screens only compose components and hooks. Business logic lives in `utils/` and 
 
 ## Known Limitations
 
-- **Single currency:** amounts are shown in US dollars (`$`) only.
+- **No currency conversion:** changing the currency changes only the symbol ($100 becomes €100).
+  All transactions share one currency, and currencies without 2 decimals (e.g. KWD, JPY) are not
+  offered.
 - **No backup or sync:** data lives only on the device. Uninstalling the app or clearing its
   storage deletes all transactions.
 - **Unreadable stored data:** if the saved data is corrupted, the app starts with an empty list
