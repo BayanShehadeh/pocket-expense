@@ -1,0 +1,147 @@
+import type { Transaction } from '../../types/transaction';
+import {
+  calculateSummary,
+  filterTransactions,
+  getRecentTransactions,
+  hasActiveFilters,
+  sortNewestFirst,
+} from '../transactions';
+
+function createTransaction(changes: Partial<Transaction> & { id: string }): Transaction {
+  return {
+    title: changes.id,
+    amountCents: 1000,
+    type: 'expense',
+    category: 'food',
+    date: '2026-12-01',
+    createdAt: '2026-12-01T10:00:00.000Z',
+    updatedAt: '2026-12-01T10:00:00.000Z',
+    ...changes,
+  };
+}
+
+const salary = createTransaction({
+  id: 'salary',
+  title: 'Salary',
+  amountCents: 200000,
+  type: 'income',
+  category: 'salary',
+});
+const groceries = createTransaction({
+  id: 'groceries',
+  title: 'Groceries',
+  amountCents: 8000,
+  date: '2026-12-03',
+});
+const transport = createTransaction({
+  id: 'transport',
+  title: 'Transport',
+  amountCents: 2500,
+  category: 'transport',
+  date: '2026-12-02',
+});
+const internet = createTransaction({
+  id: 'internet',
+  title: 'Internet',
+  amountCents: 7500,
+  category: 'bills',
+  createdAt: '2026-12-01T11:00:00.000Z',
+});
+
+const all = [salary, groceries, transport, internet];
+
+const ids = (transactions: Transaction[]) => transactions.map(({ id }) => id);
+
+describe('calculateSummary (acceptance scenarios 1-6)', () => {
+  it('1. starts at zero with no transactions', () => {
+    expect(calculateSummary([])).toEqual({ incomeCents: 0, expenseCents: 0, balanceCents: 0 });
+  });
+
+  it('2. counts the salary as income', () => {
+    expect(calculateSummary([salary])).toEqual({
+      incomeCents: 200000,
+      expenseCents: 0,
+      balanceCents: 200000,
+    });
+  });
+
+  it('3-4. subtracts the three expenses', () => {
+    expect(calculateSummary(all)).toEqual({
+      incomeCents: 200000,
+      expenseCents: 18000,
+      balanceCents: 182000,
+    });
+  });
+
+  it('5-6. is correct after Groceries becomes $90 and Transport is deleted', () => {
+    const editedGroceries = { ...groceries, amountCents: 9000 };
+    expect(calculateSummary([salary, editedGroceries, transport, internet]).balanceCents).toBe(
+      181000,
+    );
+    expect(calculateSummary([salary, editedGroceries, internet])).toEqual({
+      incomeCents: 200000,
+      expenseCents: 16500,
+      balanceCents: 183500,
+    });
+  });
+
+  it('gives a negative balance when expenses are higher than income', () => {
+    expect(calculateSummary([groceries]).balanceCents).toBe(-8000);
+  });
+});
+
+describe('sorting', () => {
+  it('puts the newest date first, then the most recently created', () => {
+    expect(ids(sortNewestFirst(all))).toEqual(['groceries', 'transport', 'internet', 'salary']);
+  });
+
+  it('does not change the original list', () => {
+    const original = [...all];
+    sortNewestFirst(all);
+    expect(all).toEqual(original);
+  });
+
+  it('returns only the five most recent transactions', () => {
+    const seven = [1, 2, 3, 4, 5, 6, 7].map((day) =>
+      createTransaction({ id: `day-${day}`, date: `2026-12-0${day}` }),
+    );
+    expect(ids(getRecentTransactions(seven))).toEqual(['day-7', 'day-6', 'day-5', 'day-4', 'day-3']);
+  });
+});
+
+describe('filterTransactions', () => {
+  it('returns everything, newest first, without filters', () => {
+    expect(ids(filterTransactions(all, { query: '', type: 'all' }))).toEqual([
+      'groceries',
+      'transport',
+      'internet',
+      'salary',
+    ]);
+  });
+
+  it('filters by type', () => {
+    expect(ids(filterTransactions(all, { query: '', type: 'income' }))).toEqual(['salary']);
+  });
+
+  it('7. finds only Groceries when searching with Expense selected', () => {
+    expect(ids(filterTransactions(all, { query: 'Groceries', type: 'expense' }))).toEqual([
+      'groceries',
+    ]);
+  });
+
+  it('ignores letter case and extra spaces, and matches part of the title', () => {
+    expect(ids(filterTransactions(all, { query: '  GROC ', type: 'all' }))).toEqual(['groceries']);
+  });
+
+  it('returns nothing when the title matches but the type does not', () => {
+    expect(filterTransactions(all, { query: 'Groceries', type: 'income' })).toEqual([]);
+  });
+});
+
+describe('hasActiveFilters', () => {
+  it('is false only for an empty search with type All', () => {
+    expect(hasActiveFilters({ query: '  ', type: 'all' })).toBe(false);
+    expect(hasActiveFilters({ query: 'a', type: 'all' })).toBe(true);
+    expect(hasActiveFilters({ query: '', type: 'income' })).toBe(true);
+  });
+});
