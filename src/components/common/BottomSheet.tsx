@@ -60,16 +60,22 @@ export function BottomSheet({ visible, title, onClose, children }: BottomSheetPr
       }).start();
       return;
     }
+    let isStillClosing = true;
     Animated.timing(progress, {
       toValue: 0,
       duration: CLOSE_DURATION_MS,
       easing: Easing.in(Easing.cubic),
       useNativeDriver: true,
-    }).start(({ finished }) => {
-      if (finished) {
+    }).start(() => {
+      // Also runs when the animation is interrupted, so the sheet can never stay stuck open.
+      if (isStillClosing) {
         setIsMounted(false);
       }
     });
+    // Runs when the sheet is opened again before it has finished closing.
+    return () => {
+      isStillClosing = false;
+    };
   }, [visible, progress]);
 
   if (!isMounted) {
