@@ -15,9 +15,9 @@ Build ONLY the mandatory features:
 - Details: all fields, edit, delete with confirmation.
 - Empty states (first use + "no matches" with reset filters), validation, local persistence.
 
-The only bonus feature built is dark mode (see Theme below). Do NOT build the other bonus
-features: monthly statistics, category charts,
-currency selection, CSV export, unit tests. Do NOT add a toast/snackbar component.
+The only bonus features built are dark mode (see Theme below) and unit tests (see Tests below).
+Do NOT build the other bonus features: monthly statistics, category charts, currency selection,
+CSV export. Do NOT add a toast/snackbar component.
 
 ## Stack
 
@@ -38,7 +38,8 @@ src/
   theme/              colors.ts, spacing.ts, typography.ts, radius.ts, shadows.ts, index.ts
   types/              transaction.ts, navigation.ts
   constants/          categories.ts
-  utils/              money.ts, date.ts, validation.ts, transactions.ts
+  utils/              money.ts, date.ts, validation.ts, transactions.ts,
+                      __tests__/ (one test file per util)
   services/storage/   transactionStorage.ts, themeStorage.ts
   context/            TransactionsContext.tsx, ThemeContext.tsx
   hooks/              useTheme.ts, useTransactions.ts, useTransactionSummary.ts,
@@ -166,6 +167,10 @@ RootStack (native-stack)
 - `lightColors` and `darkColors` in `theme/colors.ts` have the same keys (`ColorPalette`).
   The navigation theme, status bar and date picker follow the active scheme.
 
+### Tests
+- Jest with the `jest-expo` preset. Only the pure functions in `src/utils` are tested.
+- When a util changes, update its test in `src/utils/__tests__/`.
+
 ### Code style
 - Code, file names and comments in English.
 - Reusable UI goes in `components/common`; transaction-specific UI in `components/transactions`.
@@ -180,7 +185,7 @@ RootStack (native-stack)
 - The commit message contains ONLY the Conventional Commit message (subject and optional body).
   NEVER add a "Co-Authored-By: Claude" line or a "Generated with Claude Code" line.
   (`includeCoAuthoredBy: false` is set in `.claude/settings.json`, which is git-ignored.)
-- Run `npx tsc --noEmit` before every commit. Do NOT commit if it fails.
+- Run `npx tsc --noEmit` and `npm test` before every commit. Do NOT commit if one fails.
 - NEVER run `git push`. The user pushes manually.
 - NEVER force push, amend, rebase or otherwise rewrite commit history.
 - After each phase, report:
@@ -219,4 +224,5 @@ RootStack (native-stack)
 npx expo start      # dev server
 npx tsc --noEmit    # typecheck (required before every commit)
 npx expo lint       # lint
+npm test            # unit tests (required before every commit)
 ```

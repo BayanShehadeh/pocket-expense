@@ -20,6 +20,7 @@ authentication and no external APIs. All data is stored on the device.
 - **Local persistence:** transactions remain after closing and reopening the app.
 - **Dark mode (bonus):** follows the phone's light / dark setting on first launch; a sun / moon
   button on the Dashboard switches the theme, and the choice is remembered after restart.
+- **Unit tests (bonus):** automated tests for the money, date, validation and transaction logic.
 
 ## Screenshots
 
@@ -79,7 +80,13 @@ Then:
 ```bash
 npx tsc --noEmit   # typecheck
 npx expo lint      # lint
+npm test           # unit tests
 ```
+
+The unit tests are in `src/utils/__tests__/`. They cover amount parsing and formatting, dates, form
+validation, totals, sorting and the search + type filter, including the calculations from
+acceptance scenarios 1–7 and the invalid input from scenario 9. They do not cover the screens or
+storage, which were tested manually.
 
 ## Tested Platforms
 
@@ -131,6 +138,7 @@ iPhone camera.
 | `expo-crypto` | `randomUUID()` for transaction ids |
 | `@expo/vector-icons`, `expo-font` | Icons (tab bar, search, calendar, list items); `expo-font` loads the icon font in native builds |
 | `react-dom`, `react-native-web`, `@expo/metro-runtime` | Run the same app in a web browser |
+| `jest`, `jest-expo`, `@types/jest` | Unit tests (development only, not part of the app) |
 
 All packages were installed with `npx expo install` so the versions match the Expo SDK.
 
@@ -188,6 +196,8 @@ Screens only compose components and hooks. Business logic lives in `utils/` and 
   A `ThemeProvider` picks the palette (saved choice first, otherwise the system setting) and
   components build their styles from it with `useThemedStyles`, so every screen, the navigation
   bar, the status bar and the date picker switch together without restarting the app.
+- **Unit tests on pure functions.** A mistake in the calculations or validation would show a wrong
+  balance, so this logic is kept in pure functions without UI, which makes it fast and simple to test.
 - **AsyncStorage instead of MMKV or SQLite.** It works in Expo Go without a development build and
   is fast enough for a personal transaction list.
 
