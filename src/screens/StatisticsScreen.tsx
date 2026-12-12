@@ -5,6 +5,7 @@ import { EmptyState } from '../components/common/EmptyState';
 import { MonthSwitcher } from '../components/common/MonthSwitcher';
 import { ScreenContainer } from '../components/common/ScreenContainer';
 import { ScreenHeader } from '../components/common/ScreenHeader';
+import { CategoryChart } from '../components/transactions/CategoryChart';
 import { IncomeExpenseCards } from '../components/transactions/IncomeExpenseCards';
 import { useCurrency } from '../hooks/useCurrency';
 import { useMonthlyStatistics } from '../hooks/useMonthlyStatistics';
@@ -20,6 +21,7 @@ export function StatisticsScreen() {
     incomeCents,
     expenseCents,
     balanceCents,
+    categoryTotals,
     isEmpty,
     canGoNext,
     goToPreviousMonth,
@@ -63,6 +65,18 @@ export function StatisticsScreen() {
                 </Text>
               </View>
             </Card>
+
+            <Text style={styles.sectionTitle} accessibilityRole="header">
+              Spending by category
+            </Text>
+            {categoryTotals.length === 0 ? (
+              <EmptyState
+                title="No expenses this month"
+                message="Your spending by category will appear here."
+              />
+            ) : (
+              <CategoryChart totals={categoryTotals} />
+            )}
           </>
         )}
       </View>
@@ -90,6 +104,11 @@ const createStyles = (colors: ColorPalette) =>
       fontSize: fontSize.xl,
       fontWeight: fontWeight.bold,
       color: colors.textPrimary,
+    },
+    sectionTitle: {
+      ...textStyles.sectionTitle,
+      color: colors.textPrimary,
+      marginTop: spacing.md,
     },
     positive: {
       color: colors.income,

@@ -1,13 +1,15 @@
 import { useMemo, useState } from 'react';
 
-import type { TransactionSummary } from '../types/transaction';
+import type { CategoryTotal, TransactionSummary } from '../types/transaction';
 import { shiftMonthKey, todayKey, toMonthKey } from '../utils/date';
-import { calculateSummary, filterByMonth } from '../utils/transactions';
+import { calculateCategoryTotals, calculateSummary, filterByMonth } from '../utils/transactions';
 import { useTransactions } from './useTransactions';
 
 export interface MonthlyStatisticsResult extends TransactionSummary {
   /** Selected month as 'YYYY-MM'. Starts at the current month. */
   month: string;
+  /** Expenses of the month by category, highest first. */
+  categoryTotals: CategoryTotal[];
   /** True when the selected month has no transactions. */
   isEmpty: boolean;
   /** False on the current month, because transactions cannot be in the future. */
@@ -24,7 +26,11 @@ export function useMonthlyStatistics(): MonthlyStatisticsResult {
 
   const statistics = useMemo(() => {
     const monthTransactions = filterByMonth(transactions, month);
-    return { ...calculateSummary(monthTransactions), isEmpty: monthTransactions.length === 0 };
+    return {
+      ...calculateSummary(monthTransactions),
+      categoryTotals: calculateCategoryTotals(monthTransactions),
+      isEmpty: monthTransactions.length === 0,
+    };
   }, [transactions, month]);
 
   return {
