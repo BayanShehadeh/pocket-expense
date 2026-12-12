@@ -1,14 +1,17 @@
 import { useCallback } from 'react';
-import { FlatList, StyleSheet, View, type ListRenderItem } from 'react-native';
+import { FlatList, StyleSheet, Text, View, type ListRenderItem } from 'react-native';
 
 import { EmptyState } from '../components/common/EmptyState';
+import { IconButton } from '../components/common/IconButton';
 import { ScreenContainer } from '../components/common/ScreenContainer';
 import { ScreenHeader } from '../components/common/ScreenHeader';
 import { SearchField } from '../components/common/SearchField';
 import { SegmentedControl, type SegmentOption } from '../components/common/SegmentedControl';
 import { TransactionListItem } from '../components/transactions/TransactionListItem';
+import { useCsvExport } from '../hooks/useCsvExport';
+import { useThemedStyles } from '../hooks/useTheme';
 import { useTransactionFilters } from '../hooks/useTransactionFilters';
-import { spacing } from '../theme';
+import { spacing, textStyles, type ColorPalette } from '../theme';
 import type { MainTabScreenProps } from '../types/navigation';
 import type { Transaction, TransactionTypeFilter } from '../types/transaction';
 
@@ -19,6 +22,8 @@ const TYPE_FILTER_OPTIONS: readonly SegmentOption<TransactionTypeFilter>[] = [
 ];
 
 export function HistoryScreen({ navigation }: MainTabScreenProps<'History'>) {
+  const styles = useThemedStyles(createStyles);
+  const { exportCsv, isExporting, exportError } = useCsvExport();
   const { query, setQuery, type, setType, resetFilters, filteredTransactions, isEmpty } =
     useTransactionFilters();
 
@@ -50,7 +55,25 @@ export function HistoryScreen({ navigation }: MainTabScreenProps<'History'>) {
 
   return (
     <ScreenContainer>
-      <ScreenHeader title="Transactions" subtitle="All your activity" />
+      <ScreenHeader
+        title="Transactions"
+        subtitle="All your activity"
+        action={
+          isEmpty ? null : (
+            <IconButton
+              icon="share-outline"
+              label="Export all transactions as CSV"
+              onPress={exportCsv}
+              disabled={isExporting}
+            />
+          )
+        }
+      />
+      {exportError ? (
+        <Text style={styles.error} accessibilityLiveRegion="polite">
+          {exportError}
+        </Text>
+      ) : null}
 
       <View style={styles.controls}>
         <SearchField value={query} onChangeText={setQuery} placeholder="Search transactions..." />
@@ -81,18 +104,25 @@ export function HistoryScreen({ navigation }: MainTabScreenProps<'History'>) {
 }
 
 function ListSeparator() {
+  const styles = useThemedStyles(createStyles);
   return <View style={styles.separator} />;
 }
 
-const styles = StyleSheet.create({
-  controls: {
-    gap: spacing.md,
-    marginBottom: spacing.lg,
-  },
-  listContent: {
-    paddingBottom: spacing.xl,
-  },
-  separator: {
-    height: spacing.sm,
-  },
-});
+const createStyles = (colors: ColorPalette) =>
+  StyleSheet.create({
+    error: {
+      ...textStyles.body,
+      color: colors.danger,
+      marginBottom: spacing.md,
+    },
+    controls: {
+      gap: spacing.md,
+      marginBottom: spacing.lg,
+    },
+    listContent: {
+      paddingBottom: spacing.xl,
+    },
+    separator: {
+      height: spacing.sm,
+    },
+  });
