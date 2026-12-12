@@ -21,7 +21,7 @@ authentication and no external APIs. All data is stored on the device.
 - **Dark mode (bonus):** follows the phone's light / dark setting on first launch; a sun / moon
   button on the Dashboard switches the theme, and the choice is remembered after restart.
 - **Currency selection (bonus):** a button on the Dashboard changes the currency shown in the whole
-  app (USD, EUR, GBP, TRY, SAR, AED), and the choice is remembered. Amounts are not converted.
+  app (USD, SYP, TRY, EUR, SAR), and the choice is remembered. Amounts are not converted.
 - **Unit tests (bonus):** automated tests for the money, date, validation and transaction logic.
 
 ## Screenshots

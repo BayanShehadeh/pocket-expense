@@ -70,6 +70,6 @@ describe('money formatting', () => {
 
   it('puts a non-breaking space after a letter symbol', () => {
     expect(formatMoney(-500, 'SAR')).toBe('-SAR\u00A05.00');
-    expect(formatSignedAmount(200000, 'income', 'AED')).toBe('+AED\u00A02,000.00');
+    expect(formatSignedAmount(200000, 'income', 'SYP')).toBe('+SYP\u00A02,000.00');
   });
 });

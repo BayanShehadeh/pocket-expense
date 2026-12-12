@@ -9,11 +9,10 @@ export interface Currency {
 // Currencies such as KWD (3 decimals) or JPY (none) would need a different storage format.
 export const CURRENCIES: readonly Currency[] = [
   { code: 'USD', symbol: '$', name: 'US Dollar' },
-  { code: 'EUR', symbol: '€', name: 'Euro' },
-  { code: 'GBP', symbol: '£', name: 'British Pound' },
+  { code: 'SYP', symbol: 'SYP', name: 'Syrian Pound' },
   { code: 'TRY', symbol: '₺', name: 'Turkish Lira' },
+  { code: 'EUR', symbol: '€', name: 'Euro' },
   { code: 'SAR', symbol: 'SAR', name: 'Saudi Riyal' },
-  { code: 'AED', symbol: 'AED', name: 'UAE Dirham' },
 ];
 
 export const DEFAULT_CURRENCY: Currency = CURRENCIES[0];
