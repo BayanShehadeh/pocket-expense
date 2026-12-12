@@ -30,7 +30,9 @@ authentication and no external APIs. All data is stored on the device.
 
 ## Screenshots
 
-Taken on Android while following the acceptance scenarios from the assignment, in order.
+Taken on Android while following the acceptance scenarios from the assignment, in order. These
+were taken before the bonus features were added, so the currency and theme buttons and the
+Statistics tab are not visible in them.
 
 | 1. First launch | 2. Add salary $2,000 | 3–4. Add three expenses |
 | --- | --- | --- |
@@ -51,6 +53,13 @@ Taken on Android while following the acceptance scenarios from the assignment, i
 | --- | --- | --- |
 | <img src="docs/screenshots/10-history.png" width="230" alt="History screen with all transactions"> | <img src="docs/screenshots/11-history-search.png" width="230" alt="Search for Groceries with the Expense filter, only Groceries is listed"> | <img src="docs/screenshots/12-details.png" width="230" alt="Details of the Groceries transaction"> |
 | All transactions, newest first, with search and type filter. | Only Groceries appears. | All saved fields, with edit and delete. |
+
+### Bonus features
+
+| Statistics | Currency selection | Dark mode |
+| --- | --- | --- |
+| <img src="docs/screenshots/13-statistics.png" width="230" alt="Statistics screen with monthly totals and spending by category"> | <img src="docs/screenshots/14-currency.png" width="230" alt="Currency list opened from the dashboard"> | <img src="docs/screenshots/15-dark-mode.png" width="230" alt="Dashboard in dark mode"> |
+| Totals of one month and spending by category. | Changes the symbol in the whole app. | Switched with the sun / moon button. |
 
 ## Getting Started
 
