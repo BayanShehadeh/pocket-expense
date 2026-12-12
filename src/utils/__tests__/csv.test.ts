@@ -17,12 +17,12 @@ const groceries: Transaction = {
 
 /** Lines of the file without the UTF-8 mark at the start. */
 function getLines(transactions: Transaction[]): string[] {
-  return buildCsv(transactions, 'USD').replace('﻿', '').split('\r\n');
+  return buildCsv(transactions, 'USD').replace('\uFEFF', '').split('\r\n');
 }
 
 describe('buildCsv', () => {
   it('starts with the UTF-8 mark for Excel', () => {
-    expect(buildCsv([], 'USD')).toBe(`﻿${HEADER}`);
+    expect(buildCsv([], 'USD')).toBe(`\uFEFF${HEADER}`);
   });
 
   it('writes one line per transaction, newest first', () => {

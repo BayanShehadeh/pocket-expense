@@ -6,7 +6,7 @@ import { sortNewestFirst } from './transactions';
 const HEADER = ['Date', 'Title', 'Type', 'Category', 'Amount', 'Currency', 'Description'];
 
 /** Tells Excel that the file is UTF-8, so Arabic and other non-English text is shown correctly. */
-const UTF8_BOM = '﻿';
+const UTF8_BOM = '\uFEFF';
 
 /** Text typed by the user. Excel runs cells that start with = + - @ as formulas, so "'" is added. */
 function toSafeText(text: string): string {
